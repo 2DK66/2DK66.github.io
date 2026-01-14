@@ -1,0 +1,1667 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Əlilliyi Olan Gənclər Platforması</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366F1;
+            --secondary: #EC4899;
+            --accent: #F59E0B;
+            --purple: #A855F7;
+            --green: #10B981;
+            --blue: #3B82F6;
+            --red: #EF4444;
+            --orange: #F97316;
+            --teal: #14B8A6;
+            --bg-light: #FEF3C7;
+            --bg-card: #FFFFFF;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+            --success: #10B981;
+            --warning: #F59E0B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            color: var(--text-dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle fill="rgba(255,255,255,0.1)" cx="50" cy="50" r="40"/></svg>');
+            opacity: 0.3;
+            animation: floatPattern 20s linear infinite;
+        }
+
+        @keyframes floatPattern {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(100px) translateY(100px); }
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .nav-pill {
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-pill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-pill:hover::before {
+            left: 100%;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-pill.active {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--orange) 100%);
+            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.5);
+        }
+
+        /* Card Styles */
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.2);
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--purple));
+            border-radius: 2px;
+            animation: slideWidth 3s ease-in-out infinite;
+        }
+
+        @keyframes slideWidth {
+            0%, 100% { width: 80px; }
+            50% { width: 120px; }
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="date"],
+        input[type="tel"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15), 0 0 20px rgba(236, 72, 153, 0.2);
+            background: white;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--orange) 100%);
+            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-secondary:hover {
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-accent:hover {
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-success:hover {
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* Vacancy Card */
+        .vacancy-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vacancy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--purple));
+            transition: width 0.3s;
+        }
+
+        .vacancy-card:hover::before {
+            width: 100%;
+            opacity: 0.05;
+        }
+
+        .vacancy-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(236, 72, 153, 0.2);
+            border-left-color: var(--secondary);
+        }
+
+        .vacancy-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+        }
+
+        .vacancy-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .vacancy-tag {
+            padding: 0.4rem 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            border: none;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Skills Gallery */
+        .skills-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(168, 85, 247, 0.15);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--primary), var(--secondary), var(--purple)) border-box;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 10px 35px rgba(236, 72, 153, 0.25);
+        }
+
+        .skill-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--purple) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .skill-info {
+            padding: 1.5rem;
+        }
+
+        .skill-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .skill-type {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Training Section */
+        .training-card {
+            background: linear-gradient(135deg, #fff 0%, #fef3c7 100%);
+            border-radius: 16px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(135deg, var(--green), var(--teal), var(--blue)) border-box;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.15);
+        }
+
+        .training-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.25);
+        }
+
+        .training-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .trainer-name {
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--green), var(--teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.2rem;
+        }
+
+        .participant-badge {
+            background: linear-gradient(135deg, var(--green), var(--teal));
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Section Display */
+        .section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* File Upload */
+        .file-upload {
+            border: 3px dashed var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: var(--bg-light);
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: white;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        /* Status Messages */
+        .message {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .message.success {
+            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
+            color: #065F46;
+            border-left: 4px solid var(--green);
+        }
+
+        .message.error {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            color: #991B1B;
+            border-left: 4px solid var(--red);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Login Toggle */
+        .login-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 1rem;
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--purple));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-pills {
+                flex-direction: column;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 4px solid var(--border);
+            border-top: 4px solid var(--primary);
+            border-right: 4px solid var(--secondary);
+            border-bottom: 4px solid var(--purple);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🌟 Əlilliyi Olan Gənclər Platforması</h1>
+            <p class="subtitle">Bacarıqlarınızı göstərin, iş imkanları əldə edin və inkişaf edin</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showSection('home')">Ana Səhifə</button>
+            <button class="nav-pill" onclick="showSection('youthLogin')">Gənc Girişi</button>
+            <button class="nav-pill" onclick="showSection('employerLogin')">İşəgötürən Girişi</button>
+            <button class="nav-pill" onclick="showSection('adminLogin')">Admin Girişi</button>
+            <button class="nav-pill" onclick="showSection('training')">Təlimlər</button>
+        </div>
+
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <div class="card">
+                <h2 class="card-title">Cari Vakansiyalar</h2>
+                <div id="vacancyList" class="grid">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Youth Login Section -->
+        <div id="youthLogin" class="section">
+            <div class="card">
+                <h2 class="card-title">Əlilliyi Olan Gənc Girişi</h2>
+                
+                <div class="login-toggle">
+                    <div class="toggle-btn active" onclick="showYouthForm('login')">Daxil Ol</div>
+                    <div class="toggle-btn" onclick="showYouthForm('register')">Qeydiyyat</div>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="youthRegisterForm">
+                    <div class="form-group">
+                        <label>Ad *</label>
+                        <input type="text" id="youthName" placeholder="Adınız">
+                    </div>
+                    <div class="form-group">
+                        <label>Soyad *</label>
+                        <input type="text" id="youthSurname" placeholder="Soyadınız">
+                    </div>
+                    <div class="form-group">
+                        <label>Doğum Tarixi *</label>
+                        <input type="date" id="youthBirthdate">
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label>Şəhər *</label>
+                            <select id="youthDistrict">
+                                <option value="">Seçin</option>
+                                <option value="Bakı">Bakı</option>
+                                <option value="Gəncə">Gəncə</option>
+                                <option value="Sumqayıt">Sumqayıt</option>
+                                <option value="Mingəçevir">Mingəçevir</option>
+                                <option value="Şəki">Şəki</option>
+                                <option value="Lənkəran">Lənkəran</option>
+                                <option value="Naxçıvan">Naxçıvan</option>
+                                <option value="Şirvan">Şirvan</option>
+                                <option value="Ağdam">Ağdam</option>
+                                <option value="Ağdaş">Ağdaş</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ünvan *</label>
+                            <input type="text" id="youthCity" placeholder="Küçə, ev nömrəsi">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Şifrə *</label>
+                        <input type="password" id="youthPassword" placeholder="Şifrə yaradın">
+                    </div>
+                    <button class="btn btn-success" onclick="registerYouth()">Qeydiyyatdan Keç</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="youthLoginForm" class="hidden">
+                    <div class="form-group">
+                        <label>Ad və Soyad</label>
+                        <input type="text" id="youthLoginName" placeholder="Ad Soyad">
+                    </div>
+                    <div class="form-group">
+                        <label>Şifrə</label>
+                        <input type="password" id="youthLoginPassword" placeholder="Şifrəniz">
+                    </div>
+                    <button class="btn" onclick="loginYouth()">Daxil Ol</button>
+                </div>
+
+                <div id="youthMessage"></div>
+            </div>
+
+            <!-- Youth Dashboard (after login) -->
+            <div id="youthDashboard" class="hidden">
+                <div class="card">
+                    <h2 class="card-title">Bacarıqlarınızı Əlavə Edin</h2>
+                    <div class="form-group">
+                        <label>Bacarıq Növü</label>
+                        <select id="skillType">
+                            <option value="Əl İşləri">Əl İşləri</option>
+                            <option value="Rəsm">Rəsm</option>
+                            <option value="Dizayn">Dizayn</option>
+                            <option value="Musiqi">Musiqi</option>
+                            <option value="Proqramlaşdırma">Proqramlaşdırma</option>
+                            <option value="Digər">Digər</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="skillDescription" placeholder="Bacarığınız haqqında məlumat"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="file-upload" for="skillFile">
+                            📁 Fayl yükləyin (şəkil, video və ya sənəd)
+                            <input type="file" id="skillFile" accept="image/*,video/*,.pdf,.doc,.docx">
+                        </label>
+                    </div>
+                    <button class="btn btn-secondary" onclick="addSkill()">Bacarıq Əlavə Et</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Mənim Bacarıqlarım</h2>
+                    <div id="mySkills" class="skills-gallery">
+                        <p class="text-light">Hələ bacarıq əlavə etməmisiniz</p>
+                    </div>
+                </div>
+
+                <button class="btn btn-accent" onclick="logoutYouth()">Çıxış</button>
+            </div>
+        </div>
+
+        <!-- Employer Login Section -->
+        <div id="employerLogin" class="section">
+            <div class="card">
+                <h2 class="card-title">İşəgötürən Girişi</h2>
+                
+                <div class="login-toggle">
+                    <div class="toggle-btn active" onclick="showEmployerForm('login')">Daxil Ol</div>
+                    <div class="toggle-btn" onclick="showEmployerForm('register')">Qeydiyyat</div>
+                </div>
+
+                <!-- Registration Form -->
+                <div id="employerRegisterForm">
+                    <div class="form-group">
+                        <label>Şirkət Adı *</label>
+                        <input type="text" id="companyName" placeholder="Şirkət adı">
+                    </div>
+                    <div class="form-group">
+                        <label>Əlaqə Şəxsi *</label>
+                        <input type="text" id="contactPerson" placeholder="Ad Soyad">
+                    </div>
+                    <div class="form-group">
+                        <label>Mobil Nömrə *</label>
+                        <input type="tel" id="employerPhone" placeholder="+994 XX XXX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label>Şifrə *</label>
+                        <input type="password" id="employerPassword" placeholder="Şifrə yaradın">
+                    </div>
+                    <button class="btn btn-success" onclick="registerEmployer()">Qeydiyyatdan Keç</button>
+                </div>
+
+                <!-- Login Form -->
+                <div id="employerLoginForm" class="hidden">
+                    <div class="form-group">
+                        <label>Mobil Nömrə</label>
+                        <input type="tel" id="employerLoginPhone" placeholder="+994 XX XXX XX XX">
+                    </div>
+                    <div class="form-group">
+                        <label>Şifrə</label>
+                        <input type="password" id="employerLoginPassword" placeholder="Şifrəniz">
+                    </div>
+                    <button class="btn" onclick="loginEmployer()">Daxil Ol</button>
+                </div>
+
+                <div id="employerMessage"></div>
+            </div>
+
+            <!-- Employer Dashboard -->
+            <div id="employerDashboard" class="hidden">
+                <div class="card">
+                    <h2 class="card-title">Yeni Vakansiya Əlavə Et</h2>
+                    <div class="form-group">
+                        <label>Vəzifə Adı</label>
+                        <input type="text" id="jobTitle" placeholder="Məs: Dizayner, Proqramçı">
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="jobDescription" placeholder="İş haqqında ətraflı məlumat"></textarea>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label>Şəhər</label>
+                            <select id="jobDistrict">
+                                <option value="">Seçin</option>
+                                <option value="Bakı">Bakı</option>
+                                <option value="Gəncə">Gəncə</option>
+                                <option value="Sumqayıt">Sumqayıt</option>
+                                <option value="Mingəçevir">Mingəçevir</option>
+                                <option value="Şəki">Şəki</option>
+                                <option value="Lənkəran">Lənkəran</option>
+                                <option value="Naxçıvan">Naxçıvan</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ünvan</label>
+                            <input type="text" id="jobCity" placeholder="Küçə, bina">
+                        </div>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label>İş Növü</label>
+                            <select id="jobType">
+                                <option value="Tam Ştat">Tam Ştat</option>
+                                <option value="Part-time">Part-time</option>
+                                <option value="Uzaqdan">Uzaqdan</option>
+                                <option value="Freelance">Freelance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Maaş (AZN)</label>
+                            <input type="text" id="jobSalary" placeholder="Məs: 800-1200">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="addVacancy()">Vakansiya Əlavə Et</button>
+                </div>
+
+                <div class="card">
+                    <h2 class="card-title">Gənclərin Bacarıqlarına Baxın</h2>
+                    <div id="allSkills" class="skills-gallery">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <button class="btn btn-accent" onclick="logoutEmployer()">Çıxış</button>
+            </div>
+        </div>
+
+        <!-- Admin Login Section -->
+        <div id="adminLogin" class="section">
+            <div class="card">
+                <h2 class="card-title">Admin Girişi</h2>
+                <div class="form-group">
+                    <label>Admin Kod</label>
+                    <input type="password" id="adminCode" placeholder="Admin kodunu daxil edin">
+                </div>
+                <button class="btn" onclick="loginAdmin()">Daxil Ol</button>
+                <div id="adminMessage"></div>
+            </div>
+
+            <!-- Admin Dashboard -->
+            <div id="adminDashboard" class="hidden">
+                <div class="card">
+                    <h2 class="card-title">Admin Panel</h2>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Vakansiyalar</h3>
+                    <div id="adminVacancies"></div>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--primary);">Qeydiyyatlı Gənclər</h3>
+                    <div id="adminYouths"></div>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--primary);">Qeydiyyatlı İşəgötürənlər</h3>
+                    <div id="adminEmployers"></div>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Bacarıqlar</h3>
+                    <div id="adminSkills"></div>
+                    
+                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Təlimlər</h3>
+                    <div id="adminTrainings"></div>
+                </div>
+                <button class="btn btn-accent" onclick="logoutAdmin()">Çıxış</button>
+            </div>
+        </div>
+
+        <!-- Training Section -->
+        <div id="training" class="section">
+            <div class="card">
+                <h2 class="card-title">Təlimlər</h2>
+                
+                <div class="login-toggle">
+                    <div class="toggle-btn active" onclick="showTrainingForm('view')">Mövcud Təlimlər</div>
+                    <div class="toggle-btn" onclick="showTrainingForm('create')">Təlim Yarat</div>
+                </div>
+
+                <!-- View Trainings -->
+                <div id="viewTrainings">
+                    <div id="trainingList">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <!-- Create Training -->
+                <div id="createTraining" class="hidden">
+                    <div class="form-group">
+                        <label>Təlimçi Adı</label>
+                        <input type="text" id="trainerName" placeholder="Ad Soyad">
+                    </div>
+                    <div class="form-group">
+                        <label>Təlim Mövzusu</label>
+                        <input type="text" id="trainingTopic" placeholder="Məs: Qrafik Dizayn, Proqramlaşdırma">
+                    </div>
+                    <div class="form-group">
+                        <label>Təsvir</label>
+                        <textarea id="trainingDescription" placeholder="Təlim haqqında ətraflı məlumat"></textarea>
+                    </div>
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label>Başlama Tarixi</label>
+                            <input type="date" id="trainingStartDate">
+                        </div>
+                        <div class="form-group">
+                            <label>Müddət (saat)</label>
+                            <input type="text" id="trainingDuration" placeholder="Məs: 40">
+                        </div>
+                    </div>
+                    <button class="btn btn-secondary" onclick="createTraining()">Təlim Yarat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // LocalStorage Database Helper Functions
+        const DB = {
+            get: (key) => {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            },
+            set: (key, value) => {
+                localStorage.setItem(key, JSON.stringify(value));
+            },
+            push: (key, value) => {
+                const data = DB.get(key) || {};
+                const id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
+                data[id] = value;
+                DB.set(key, data);
+                return id;
+            },
+            update: (key, id, value) => {
+                const data = DB.get(key) || {};
+                if (data[id]) {
+                    data[id] = { ...data[id], ...value };
+                    DB.set(key, data);
+                }
+            },
+            delete: (key, id) => {
+                const data = DB.get(key) || {};
+                delete data[id];
+                DB.set(key, data);
+            }
+        };
+
+        // Global variables
+        window.currentYouth = null;
+        window.currentEmployer = null;
+        window.isAdmin = false;
+
+        // Navigation
+        window.showSection = function(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+
+            if (sectionId === 'home') {
+                loadVacancies();
+            } else if (sectionId === 'training') {
+                loadTrainings();
+            }
+        };
+
+        // Youth Functions
+        window.showYouthForm = function(type) {
+            const loginBtn = document.querySelectorAll('#youthLogin .toggle-btn')[0];
+            const registerBtn = document.querySelectorAll('#youthLogin .toggle-btn')[1];
+            
+            if (type === 'login') {
+                loginBtn.classList.add('active');
+                registerBtn.classList.remove('active');
+                document.getElementById('youthRegisterForm').classList.add('hidden');
+                document.getElementById('youthLoginForm').classList.remove('hidden');
+            } else {
+                registerBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                document.getElementById('youthLoginForm').classList.add('hidden');
+                document.getElementById('youthRegisterForm').classList.remove('hidden');
+            }
+        };
+
+        window.registerYouth = function() {
+            const name = document.getElementById('youthName').value;
+            const surname = document.getElementById('youthSurname').value;
+            const birthdate = document.getElementById('youthBirthdate').value;
+            const district = document.getElementById('youthDistrict').value;
+            const city = document.getElementById('youthCity').value;
+            const password = document.getElementById('youthPassword').value;
+
+            if (!name || !surname || !birthdate || !district || !city || !password) {
+                showMessage('youthMessage', 'Bütün xanaları doldurun', 'error');
+                return;
+            }
+
+            const youthData = {
+                name, surname, birthdate, district, city, password,
+                fullName: name + ' ' + surname,
+                registeredAt: new Date().toISOString()
+            };
+
+            DB.push('youths', youthData);
+            showMessage('youthMessage', 'Qeydiyyat uğurla tamamlandı! İndi daxil ola bilərsiniz.', 'success');
+            setTimeout(() => showYouthForm('login'), 2000);
+        };
+
+        window.loginYouth = function() {
+            const fullName = document.getElementById('youthLoginName').value;
+            const password = document.getElementById('youthLoginPassword').value;
+
+            if (!fullName || !password) {
+                showMessage('youthMessage', 'Bütün xanaları doldurun', 'error');
+                return;
+            }
+
+            const youths = DB.get('youths') || {};
+            let found = false;
+
+            for (let key in youths) {
+                if (youths[key].fullName === fullName && youths[key].password === password) {
+                    window.currentYouth = { id: key, ...youths[key] };
+                    found = true;
+                    document.getElementById('youthRegisterForm').classList.add('hidden');
+                    document.getElementById('youthLoginForm').classList.add('hidden');
+                    document.getElementById('youthDashboard').classList.remove('hidden');
+                    showMessage('youthMessage', 'Xoş gəldiniz, ' + youths[key].name + '!', 'success');
+                    loadMySkills();
+                    break;
+                }
+            }
+
+            if (!found) {
+                showMessage('youthMessage', 'Yanlış məlumat', 'error');
+            }
+        };
+
+        window.logoutYouth = function() {
+            window.currentYouth = null;
+            document.getElementById('youthDashboard').classList.add('hidden');
+            document.getElementById('youthLoginForm').classList.remove('hidden');
+            document.getElementById('youthMessage').innerHTML = '';
+        };
+
+        window.addSkill = function() {
+            if (!window.currentYouth) {
+                alert('Zəhmət olmasa əvvəlcə daxil olun');
+                return;
+            }
+
+            const skillType = document.getElementById('skillType').value;
+            const description = document.getElementById('skillDescription').value;
+
+            if (!description) {
+                alert('Təsvir daxil edin');
+                return;
+            }
+
+            const skillData = {
+                youthId: window.currentYouth.id,
+                youthName: window.currentYouth.fullName,
+                skillType,
+                description,
+                createdAt: new Date().toISOString()
+            };
+
+            DB.push('skills', skillData);
+            alert('Bacarıq əlavə edildi!');
+            document.getElementById('skillDescription').value = '';
+            loadMySkills();
+        };
+
+        function loadMySkills() {
+            const skills = DB.get('skills') || {};
+            const container = document.getElementById('mySkills');
+            container.innerHTML = '';
+
+            let hasSkills = false;
+            for (let key in skills) {
+                if (skills[key].youthId === window.currentYouth.id) {
+                    hasSkills = true;
+                    container.innerHTML += `
+                        <div class="skill-item">
+                            <div class="skill-image">🎨</div>
+                            <div class="skill-info">
+                                <div class="skill-name">${skills[key].skillType}</div>
+                                <div class="skill-type">${skills[key].description}</div>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            if (!hasSkills) {
+                container.innerHTML = '<p class="text-light">Hələ bacarıq əlavə etməmisiniz</p>';
+            }
+        }
+
+        // Employer Functions
+        window.showEmployerForm = function(type) {
+            const loginBtn = document.querySelectorAll('#employerLogin .toggle-btn')[0];
+            const registerBtn = document.querySelectorAll('#employerLogin .toggle-btn')[1];
+            
+            if (type === 'login') {
+                loginBtn.classList.add('active');
+                registerBtn.classList.remove('active');
+                document.getElementById('employerRegisterForm').classList.add('hidden');
+                document.getElementById('employerLoginForm').classList.remove('hidden');
+            } else {
+                registerBtn.classList.add('active');
+                loginBtn.classList.remove('active');
+                document.getElementById('employerLoginForm').classList.add('hidden');
+                document.getElementById('employerRegisterForm').classList.remove('hidden');
+            }
+        };
+
+        window.registerEmployer = function() {
+            const companyName = document.getElementById('companyName').value;
+            const contactPerson = document.getElementById('contactPerson').value;
+            const phone = document.getElementById('employerPhone').value;
+            const password = document.getElementById('employerPassword').value;
+
+            if (!companyName || !contactPerson || !phone || !password) {
+                showMessage('employerMessage', 'Bütün xanaları doldurun', 'error');
+                return;
+            }
+
+            const employerData = {
+                companyName, contactPerson, phone, password,
+                registeredAt: new Date().toISOString()
+            };
+
+            DB.push('employers', employerData);
+            showMessage('employerMessage', 'Qeydiyyat uğurla tamamlandı!', 'success');
+            setTimeout(() => showEmployerForm('login'), 2000);
+        };
+
+        window.loginEmployer = function() {
+            const phone = document.getElementById('employerLoginPhone').value;
+            const password = document.getElementById('employerLoginPassword').value;
+
+            const employers = DB.get('employers') || {};
+            let found = false;
+
+            for (let key in employers) {
+                if (employers[key].phone === phone && employers[key].password === password) {
+                    window.currentEmployer = { id: key, ...employers[key] };
+                    found = true;
+                    document.getElementById('employerRegisterForm').classList.add('hidden');
+                    document.getElementById('employerLoginForm').classList.add('hidden');
+                    document.getElementById('employerDashboard').classList.remove('hidden');
+                    showMessage('employerMessage', 'Xoş gəldiniz!', 'success');
+                    loadAllSkills();
+                    break;
+                }
+            }
+
+            if (!found) {
+                showMessage('employerMessage', 'Yanlış məlumat', 'error');
+            }
+        };
+
+        window.logoutEmployer = function() {
+            window.currentEmployer = null;
+            document.getElementById('employerDashboard').classList.add('hidden');
+            document.getElementById('employerLoginForm').classList.remove('hidden');
+        };
+
+        window.addVacancy = function() {
+            if (!window.currentEmployer) {
+                alert('Zəhmət olmasa daxil olun');
+                return;
+            }
+
+            const title = document.getElementById('jobTitle').value;
+            const description = document.getElementById('jobDescription').value;
+            const district = document.getElementById('jobDistrict').value;
+            const city = document.getElementById('jobCity').value;
+            const type = document.getElementById('jobType').value;
+            const salary = document.getElementById('jobSalary').value;
+
+            if (!title || !description) {
+                alert('Ən azı vəzifə və təsvir daxil edin');
+                return;
+            }
+
+            const vacancyData = {
+                title, description, district, city, type, salary,
+                companyName: window.currentEmployer.companyName,
+                contactPhone: window.currentEmployer.phone,
+                postedAt: new Date().toISOString()
+            };
+
+            DB.push('vacancies', vacancyData);
+            alert('Vakansiya əlavə edildi!');
+            document.getElementById('jobTitle').value = '';
+            document.getElementById('jobDescription').value = '';
+            document.getElementById('jobSalary').value = '';
+            loadVacancies();
+        };
+
+        function loadAllSkills() {
+            const skills = DB.get('skills') || {};
+            const container = document.getElementById('allSkills');
+            container.innerHTML = '';
+
+            let hasSkills = false;
+            for (let key in skills) {
+                hasSkills = true;
+                container.innerHTML += `
+                    <div class="skill-item">
+                        <div class="skill-image">✨</div>
+                        <div class="skill-info">
+                            <div class="skill-name">${skills[key].skillType}</div>
+                            <div class="skill-type">${skills[key].youthName}</div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">
+                                ${skills[key].description}
+                            </p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (!hasSkills) {
+                container.innerHTML = '<p class="text-light">Hələ bacarıq yoxdur</p>';
+            }
+        }
+
+        // Load Vacancies
+        function loadVacancies() {
+            const vacancies = DB.get('vacancies') || {};
+            const container = document.getElementById('vacancyList');
+            container.innerHTML = '';
+
+            let hasVacancies = false;
+            for (let key in vacancies) {
+                hasVacancies = true;
+                const v = vacancies[key];
+                container.innerHTML += `
+                    <div class="vacancy-card">
+                        <div class="vacancy-title">${v.title}</div>
+                        <div class="vacancy-info">
+                            <span class="vacancy-tag">📍 ${v.district || 'Qeyd olunmayıb'}, ${v.city || ''}</span>
+                            <span class="vacancy-tag">💼 ${v.type || 'Tam Ştat'}</span>
+                            ${v.salary ? `<span class="vacancy-tag">💰 ${v.salary} AZN</span>` : ''}
+                        </div>
+                        <p style="color: var(--text-light); margin: 1rem 0;">${v.description}</p>
+                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                            <strong>${v.companyName}</strong><br>
+                            <span style="color: var(--text-light);">📞 ${v.contactPhone}</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (!hasVacancies) {
+                container.innerHTML = '<p class="text-light">Hələ vakansiya yoxdur</p>';
+            }
+        }
+
+        // Admin Functions
+        window.loginAdmin = function() {
+            const code = document.getElementById('adminCode').value;
+            
+            if (code === '2dk66') {
+                window.isAdmin = true;
+                document.querySelector('#adminLogin .card').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadAdminData();
+            } else {
+                showMessage('adminMessage', 'Yanlış kod', 'error');
+            }
+        };
+
+        window.logoutAdmin = function() {
+            window.isAdmin = false;
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.querySelector('#adminLogin .card').classList.remove('hidden');
+            document.getElementById('adminCode').value = '';
+        };
+
+        function loadAdminData() {
+            // Load all vacancies
+            const vacancies = DB.get('vacancies') || {};
+            const container = document.getElementById('adminVacancies');
+            container.innerHTML = '';
+
+            let hasVacancies = false;
+            for (let key in vacancies) {
+                hasVacancies = true;
+                const v = vacancies[key];
+                container.innerHTML += `
+                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${v.title}</strong> - ${v.companyName}<br>
+                            <small>${v.district}, ${v.city}</small>
+                        </div>
+                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteVacancy('${key}')">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasVacancies) {
+                container.innerHTML = '<p>Vakansiya yoxdur</p>';
+            }
+
+            // Load all youths
+            const youths = DB.get('youths') || {};
+            const youthContainer = document.getElementById('adminYouths');
+            youthContainer.innerHTML = '';
+
+            let hasYouths = false;
+            for (let key in youths) {
+                hasYouths = true;
+                const y = youths[key];
+                youthContainer.innerHTML += `
+                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${y.fullName}</strong><br>
+                            <small>${y.district}, ${y.city} | ${y.birthdate}</small>
+                        </div>
+                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteYouth('${key}')">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasYouths) {
+                youthContainer.innerHTML = '<p>Gənc yoxdur</p>';
+            }
+
+            // Load all employers
+            const employers = DB.get('employers') || {};
+            const employerContainer = document.getElementById('adminEmployers');
+            employerContainer.innerHTML = '';
+
+            let hasEmployers = false;
+            for (let key in employers) {
+                hasEmployers = true;
+                const e = employers[key];
+                employerContainer.innerHTML += `
+                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${e.companyName}</strong><br>
+                            <small>${e.contactPerson} | ${e.phone}</small>
+                        </div>
+                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteEmployer('${key}')">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasEmployers) {
+                employerContainer.innerHTML = '<p>İşəgötürən yoxdur</p>';
+            }
+
+            // Load all skills
+            const skills = DB.get('skills') || {};
+            const skillContainer = document.getElementById('adminSkills');
+            skillContainer.innerHTML = '';
+
+            let hasSkills = false;
+            for (let key in skills) {
+                hasSkills = true;
+                const s = skills[key];
+                skillContainer.innerHTML += `
+                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${s.skillType}</strong> - ${s.youthName}<br>
+                            <small>${s.description}</small>
+                        </div>
+                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteSkill('${key}')">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasSkills) {
+                skillContainer.innerHTML = '<p>Bacarıq yoxdur</p>';
+            }
+
+            // Load all trainings
+            const trainings = DB.get('trainings') || {};
+            const trainingContainer = document.getElementById('adminTrainings');
+            trainingContainer.innerHTML = '';
+
+            let hasTrainings = false;
+            for (let key in trainings) {
+                hasTrainings = true;
+                const t = trainings[key];
+                const participantCount = t.participants ? Object.keys(t.participants).length : 0;
+                trainingContainer.innerHTML += `
+                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${t.topic}</strong> - ${t.trainerName}<br>
+                            <small>${participantCount} iştirakçı | ${t.startDate || 'Tarix qeyd olunmayıb'}</small>
+                        </div>
+                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteTraining('${key}')">
+                            🗑️ Sil
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasTrainings) {
+                trainingContainer.innerHTML = '<p>Təlim yoxdur</p>';
+            }
+        }
+
+        // Delete functions for admin
+        window.deleteVacancy = function(id) {
+            if (confirm('Bu vakansiyanı silmək istədiyinizə əminsiniz?')) {
+                DB.delete('vacancies', id);
+                loadAdminData();
+                loadVacancies();
+                alert('Vakansiya silindi!');
+            }
+        };
+
+        window.deleteYouth = function(id) {
+            if (confirm('Bu gənci silmək istədiyinizə əminsiniz?')) {
+                // Also delete their skills
+                const skills = DB.get('skills') || {};
+                for (let skillKey in skills) {
+                    if (skills[skillKey].youthId === id) {
+                        DB.delete('skills', skillKey);
+                    }
+                }
+                DB.delete('youths', id);
+                loadAdminData();
+                alert('Gənc və onun bacarıqları silindi!');
+            }
+        };
+
+        window.deleteEmployer = function(id) {
+            if (confirm('Bu işəgötürəni silmək istədiyinizə əminsiniz?')) {
+                // Also delete their vacancies
+                const vacancies = DB.get('vacancies') || {};
+                const employers = DB.get('employers') || {};
+                const employerPhone = employers[id]?.phone;
+                
+                for (let vacKey in vacancies) {
+                    if (vacancies[vacKey].contactPhone === employerPhone) {
+                        DB.delete('vacancies', vacKey);
+                    }
+                }
+                DB.delete('employers', id);
+                loadAdminData();
+                loadVacancies();
+                alert('İşəgötürən və onun vakansiyaları silindi!');
+            }
+        };
+
+        window.deleteSkill = function(id) {
+            if (confirm('Bu bacarığı silmək istədiyinizə əminsiniz?')) {
+                DB.delete('skills', id);
+                loadAdminData();
+                alert('Bacarıq silindi!');
+            }
+        };
+
+        window.deleteTraining = function(id) {
+            if (confirm('Bu təlimi silmək istədiyinizə əminsiniz?')) {
+                DB.delete('trainings', id);
+                loadAdminData();
+                loadTrainings();
+                alert('Təlim silindi!');
+            }
+        };
+
+        // Training Functions
+        window.showTrainingForm = function(type) {
+            const viewBtn = document.querySelectorAll('#training .toggle-btn')[0];
+            const createBtn = document.querySelectorAll('#training .toggle-btn')[1];
+            
+            if (type === 'view') {
+                viewBtn.classList.add('active');
+                createBtn.classList.remove('active');
+                document.getElementById('viewTrainings').classList.remove('hidden');
+                document.getElementById('createTraining').classList.add('hidden');
+            } else {
+                createBtn.classList.add('active');
+                viewBtn.classList.remove('active');
+                document.getElementById('createTraining').classList.remove('hidden');
+                document.getElementById('viewTrainings').classList.add('hidden');
+            }
+        };
+
+        window.createTraining = function() {
+            const trainerName = document.getElementById('trainerName').value;
+            const topic = document.getElementById('trainingTopic').value;
+            const description = document.getElementById('trainingDescription').value;
+            const startDate = document.getElementById('trainingStartDate').value;
+            const duration = document.getElementById('trainingDuration').value;
+
+            if (!trainerName || !topic || !description) {
+                alert('Əsas məlumatları daxil edin');
+                return;
+            }
+
+            const trainingData = {
+                trainerName, topic, description, startDate, duration,
+                participants: {},
+                createdAt: new Date().toISOString()
+            };
+
+            DB.push('trainings', trainingData);
+            alert('Təlim yaradıldı!');
+            document.getElementById('trainerName').value = '';
+            document.getElementById('trainingTopic').value = '';
+            document.getElementById('trainingDescription').value = '';
+            document.getElementById('trainingDuration').value = '';
+            loadTrainings();
+        };
+
+        function loadTrainings() {
+            const trainings = DB.get('trainings') || {};
+            const container = document.getElementById('trainingList');
+            container.innerHTML = '';
+
+            let hasTrainings = false;
+            for (let key in trainings) {
+                hasTrainings = true;
+                const t = trainings[key];
+                const participantCount = t.participants ? Object.keys(t.participants).length : 0;
+                
+                container.innerHTML += `
+                    <div class="training-card">
+                        <div class="training-header">
+                            <div>
+                                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">${t.topic}</h3>
+                                <div class="trainer-name">👨‍🏫 ${t.trainerName}</div>
+                            </div>
+                            <div class="participant-badge">${participantCount} iştirakçı</div>
+                        </div>
+                        <p style="color: var(--text-light); margin: 1rem 0;">${t.description}</p>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
+                            ${t.startDate ? `<span class="vacancy-tag">📅 ${t.startDate}</span>` : ''}
+                            ${t.duration ? `<span class="vacancy-tag">⏱️ ${t.duration} saat</span>` : ''}
+                        </div>
+                        <button class="btn btn-secondary" onclick="registerForTraining('${key}', '${t.topic}')">
+                            Qeydiyyat
+                        </button>
+                    </div>
+                `;
+            }
+
+            if (!hasTrainings) {
+                container.innerHTML = '<p class="text-light">Hələ təlim yoxdur</p>';
+            }
+        }
+
+        window.registerForTraining = function(trainingId, topic) {
+            const name = prompt(`"${topic}" təliminə qeydiyyat\n\nAdınızı və soyadınızı daxil edin:`);
+            
+            if (name && name.trim()) {
+                const trainings = DB.get('trainings') || {};
+                if (trainings[trainingId]) {
+                    if (!trainings[trainingId].participants) {
+                        trainings[trainingId].participants = {};
+                    }
+                    
+                    const participantId = Date.now().toString();
+                    trainings[trainingId].participants[participantId] = {
+                        name: name.trim(),
+                        registeredAt: new Date().toISOString()
+                    };
+                    
+                    DB.set('trainings', trainings);
+                    alert('Təlimə qeydiyyat uğurla tamamlandı!');
+                    loadTrainings();
+                }
+            }
+        };
+
+        // Helper function
+        function showMessage(elementId, message, type) {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="message ${type}">${message}</div>`;
+            setTimeout(() => element.innerHTML = '', 5000);
+        }
+
+        // Initialize
+        loadVacancies();
+        loadTrainings();
+    </script>
+</body>
+</html>
