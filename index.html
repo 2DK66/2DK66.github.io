@@ -1,1667 +1,847 @@
 <!DOCTYPE html>
 <html lang="az">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Əlilliyi Olan Gənclər Platforması</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #6366F1;
-            --secondary: #EC4899;
-            --accent: #F59E0B;
-            --purple: #A855F7;
-            --green: #10B981;
-            --blue: #3B82F6;
-            --red: #EF4444;
-            --orange: #F97316;
-            --teal: #14B8A6;
-            --bg-light: #FEF3C7;
-            --bg-card: #FFFFFF;
-            --text-dark: #1F2937;
-            --text-light: #6B7280;
-            --border: #E5E7EB;
-            --success: #10B981;
-            --warning: #F59E0B;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
-            color: var(--text-dark);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            color: white;
-            padding: 2rem 0;
-            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
-            margin-bottom: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        header::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle fill="rgba(255,255,255,0.1)" cx="50" cy="50" r="40"/></svg>');
-            opacity: 0.3;
-            animation: floatPattern 20s linear infinite;
-        }
-
-        @keyframes floatPattern {
-            0% { transform: translateX(0) translateY(0); }
-            100% { transform: translateX(100px) translateY(100px); }
-        }
-
-        header .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        h1 {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.8rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
-        }
-
-        .subtitle {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            font-weight: 300;
-        }
-
-        /* Navigation Pills */
-        .nav-pills {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2rem;
-            background: var(--bg-card);
-            padding: 1.5rem;
-            border-radius: 20px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-        }
-
-        .nav-pill {
-            padding: 1rem 2rem;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-pill::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        .nav-pill:hover::before {
-            left: 100%;
-        }
-
-        .nav-pill:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
-        }
-
-        .nav-pill.active {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--orange) 100%);
-            box-shadow: 0 6px 16px rgba(236, 72, 153, 0.5);
-        }
-
-        /* Card Styles */
-        .card {
-            background: var(--bg-card);
-            border-radius: 20px;
-            padding: 2.5rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            background-clip: padding-box;
-            position: relative;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            border-radius: 20px;
-            padding: 2px;
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--purple));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            z-index: -1;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 50px rgba(236, 72, 153, 0.2);
-        }
-
-        .card-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 2rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-            position: relative;
-            padding-bottom: 1rem;
-        }
-
-        .card-title::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 80px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--purple));
-            border-radius: 2px;
-            animation: slideWidth 3s ease-in-out infinite;
-        }
-
-        @keyframes slideWidth {
-            0%, 100% { width: 80px; }
-            50% { width: 120px; }
-        }
-
-        /* Form Elements */
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: var(--text-dark);
-            font-size: 0.95rem;
-        }
-
-        input[type="text"],
-        input[type="date"],
-        input[type="tel"],
-        input[type="password"],
-        select,
-        textarea {
-            width: 100%;
-            padding: 1rem;
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            font-size: 1rem;
-            font-family: 'Montserrat', sans-serif;
-            transition: all 0.3s ease;
-            background: var(--bg-light);
-        }
-
-        input:focus,
-        select:focus,
-        textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15), 0 0 20px rgba(236, 72, 153, 0.2);
-            background: white;
-        }
-
-        textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
-
-        /* Buttons */
-        .btn {
-            padding: 1rem 2.5rem;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--purple) 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 1.05rem;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-            font-family: 'Montserrat', sans-serif;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-secondary {
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--orange) 100%);
-            box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
-        }
-
-        .btn-secondary:hover {
-            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.5);
-        }
-
-        .btn-accent {
-            background: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
-            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);
-        }
-
-        .btn-accent:hover {
-            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--green) 0%, var(--teal) 100%);
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
-        }
-
-        .btn-success:hover {
-            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
-        }
-
-        /* Grid Layout */
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-
-        .grid-2 {
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        }
-
-        /* Vacancy Card */
-        .vacancy-card {
-            background: white;
-            border-radius: 16px;
-            padding: 2rem;
-            border-left: 5px solid var(--primary);
-            box-shadow: 0 5px 20px rgba(99, 102, 241, 0.15);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .vacancy-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 5px;
-            height: 100%;
-            background: linear-gradient(180deg, var(--primary), var(--secondary), var(--purple));
-            transition: width 0.3s;
-        }
-
-        .vacancy-card:hover::before {
-            width: 100%;
-            opacity: 0.05;
-        }
-
-        .vacancy-card:hover {
-            transform: translateX(5px);
-            box-shadow: 0 8px 30px rgba(236, 72, 153, 0.2);
-            border-left-color: var(--secondary);
-        }
-
-        .vacancy-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--primary), var(--purple));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 0.8rem;
-        }
-
-        .vacancy-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .vacancy-tag {
-            padding: 0.4rem 1rem;
-            background: linear-gradient(135deg, var(--primary), var(--purple));
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: white;
-            border: none;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
-        }
-
-        /* Skills Gallery */
-        .skills-gallery {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .skill-item {
-            background: white;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(168, 85, 247, 0.15);
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-            background: linear-gradient(white, white) padding-box,
-                        linear-gradient(135deg, var(--primary), var(--secondary), var(--purple)) border-box;
-        }
-
-        .skill-item:hover {
-            transform: scale(1.05) rotate(2deg);
-            box-shadow: 0 10px 35px rgba(236, 72, 153, 0.25);
-        }
-
-        .skill-image {
-            width: 100%;
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--purple) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 3rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .skill-image::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
-            transform: rotate(45deg);
-            animation: shimmer 3s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        .skill-info {
-            padding: 1.5rem;
-        }
-
-        .skill-name {
-            font-weight: 700;
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .skill-type {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        /* Training Section */
-        .training-card {
-            background: linear-gradient(135deg, #fff 0%, #fef3c7 100%);
-            border-radius: 16px;
-            padding: 2rem;
-            border: 2px solid transparent;
-            background: linear-gradient(white, white) padding-box,
-                        linear-gradient(135deg, var(--green), var(--teal), var(--blue)) border-box;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            box-shadow: 0 5px 20px rgba(16, 185, 129, 0.15);
-        }
-
-        .training-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(20, 184, 166, 0.25);
-        }
-
-        .training-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .trainer-name {
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--green), var(--teal));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-size: 1.2rem;
-        }
-
-        .participant-badge {
-            background: linear-gradient(135deg, var(--green), var(--teal));
-            color: white;
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
-        }
-
-        /* Section Display */
-        .section {
-            display: none;
-            animation: fadeIn 0.4s ease;
-        }
-
-        .section.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* File Upload */
-        .file-upload {
-            border: 3px dashed var(--border);
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            background: var(--bg-light);
-        }
-
-        .file-upload:hover {
-            border-color: var(--primary);
-            background: white;
-        }
-
-        .file-upload input[type="file"] {
-            display: none;
-        }
-
-        /* Status Messages */
-        .message {
-            padding: 1rem 1.5rem;
-            border-radius: 12px;
-            margin-bottom: 1.5rem;
-            font-weight: 600;
-            animation: slideIn 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-        }
-
-        .message.success {
-            background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);
-            color: #065F46;
-            border-left: 4px solid var(--green);
-        }
-
-        .message.error {
-            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
-            color: #991B1B;
-            border-left: 4px solid var(--red);
-        }
-
-        @keyframes slideIn {
-            from {
-                transform: translateX(-100%);
-                opacity: 0;
-            }
-            to {
-                transform: translateX(0);
-                opacity: 1;
-            }
-        }
-
-        /* Login Toggle */
-        .login-toggle {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .toggle-btn {
-            flex: 1;
-            padding: 1rem;
-            background: var(--bg-light);
-            border: 2px solid var(--border);
-            border-radius: 12px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .toggle-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--purple));
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
-            transform: scale(1.05);
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-            }
-
-            .nav-pills {
-                flex-direction: column;
-            }
-
-            .card {
-                padding: 1.5rem;
-            }
-        }
-
-        /* Loading Spinner */
-        .spinner {
-            border: 4px solid var(--border);
-            border-top: 4px solid var(--primary);
-            border-right: 4px solid var(--secondary);
-            border-bottom: 4px solid var(--purple);
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 2rem auto;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .hidden {
-            display: none !important;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elektronikanın Əsasları — Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d45;
+    --accent: #3b82f6;
+    --accent2: #06b6d4;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(rgba(59,130,246,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59,130,246,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding: 2.5rem 2rem;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse at 60% 40%, rgba(59,130,246,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .header-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    padding: 0.2rem 0.8rem;
+    border-radius: 100px;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e2e8f0, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+  }
+
+  .header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    flex: 1;
+    min-width: 120px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Progress */
+  .progress-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 6px;
+    background: var(--border);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 100px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  .progress-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* Question card */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  .question-card:hover {
+    border-color: rgba(59,130,246,0.3);
+  }
+
+  .question-header {
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .q-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(59,130,246,0.1);
+    border: 1px solid rgba(59,130,246,0.2);
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+
+  .q-text {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .options-list {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: transparent;
+    color: var(--text-dim);
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    transition: all 0.15s;
+    width: 100%;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: rgba(59,130,246,0.4);
+    background: rgba(59,130,246,0.05);
+    color: var(--text);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: rgba(59,130,246,0.1);
+    color: var(--text);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: rgba(16,185,129,0.1);
+    color: #6ee7b7;
+  }
+
+  .option-btn.wrong {
+    border-color: var(--danger);
+    background: rgba(239,68,68,0.1);
+    color: #fca5a5;
+  }
+
+  .option-btn.missed {
+    border-color: var(--warning);
+    background: rgba(245,158,11,0.08);
+    color: #fcd34d;
+  }
+
+  .option-key {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border-radius: 5px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    transition: all 0.15s;
+    margin-top: 1px;
+  }
+
+  .option-btn.selected .option-key {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .option-btn.correct .option-key {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+  }
+
+  .option-btn.wrong .option-key {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+  }
+
+  .option-btn.missed .option-key {
+    background: var(--warning);
+    border-color: var(--warning);
+    color: #1a0;
+  }
+
+  /* Feedback area */
+  .feedback-area {
+    margin: 0 0.75rem 0.75rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    display: none;
+    border-left: 3px solid;
+  }
+
+  .feedback-area.show { display: block; }
+  .feedback-area.loading {
+    display: block;
+    border-color: var(--accent2);
+    background: rgba(6,182,212,0.07);
+    color: var(--accent2);
+  }
+  .feedback-area.success {
+    border-color: var(--success);
+    background: rgba(16,185,129,0.07);
+    color: #6ee7b7;
+  }
+  .feedback-area.error {
+    border-color: var(--danger);
+    background: rgba(239,68,68,0.07);
+    color: #fca5a5;
+  }
+  .feedback-area.partial {
+    border-color: var(--warning);
+    background: rgba(245,158,11,0.07);
+    color: #fcd34d;
+  }
+
+  .feedback-title {
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Pulse animation */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+  .loading-dot { animation: pulse 1.2s infinite; display: inline-block; }
+  .loading-dot:nth-child(2) { animation-delay: 0.2s; }
+  .loading-dot:nth-child(3) { animation-delay: 0.4s; }
+
+  /* Submit button area */
+  .submit-area {
+    text-align: center;
+    margin: 2.5rem 0;
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    color: white;
+    border: none;
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+    box-shadow: 0 4px 20px rgba(59,130,246,0.3);
+  }
+
+  .btn-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.4);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Results card */
+  .results-card {
+    background: linear-gradient(135deg, var(--surface), var(--surface2));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    display: none;
+  }
+
+  .results-card.show { display: block; }
+
+  .results-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .results-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .results-details {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .result-item {
+    text-align: center;
+  }
+
+  .result-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .result-num.ok { color: var(--success); }
+  .result-num.bad { color: var(--danger); }
+  .result-num.skip { color: var(--text-muted); }
+
+  .result-lbl {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .btn-new-quiz {
+    background: transparent;
+    color: var(--accent2);
+    border: 1px solid var(--accent2);
+    padding: 0.8rem 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'Space Grotesk', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-new-quiz:hover {
+    background: rgba(6,182,212,0.1);
+    transform: translateY(-1px);
+  }
+
+  /* Loading overlay */
+  #checking-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,26,0.85);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    backdrop-filter: blur(4px);
+  }
+
+  #checking-overlay.show { display: flex; }
+
+  .overlay-spinner {
+    width: 48px;
+    height: 48px;
+    border: 3px solid var(--border);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .overlay-text {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .overlay-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent2);
+  }
+
+  .multi-hint {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 1.4rem; }
+    .results-score { font-size: 3rem; }
+    .stats-bar { gap: 0.5rem; }
+    .stat { padding: 0.75rem 0.5rem; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="container">
-            <h1>🌟 Əlilliyi Olan Gənclər Platforması</h1>
-            <p class="subtitle">Bacarıqlarınızı göstərin, iş imkanları əldə edin və inkişaf edin</p>
-        </div>
-    </header>
+<div id="checking-overlay">
+  <div class="overlay-spinner"></div>
+  <div class="overlay-text">Cavablar yoxlanılır...</div>
+  <div class="overlay-progress" id="overlay-progress"></div>
+</div>
 
-    <div class="container">
-        <!-- Navigation -->
-        <div class="nav-pills">
-            <button class="nav-pill active" onclick="showSection('home')">Ana Səhifə</button>
-            <button class="nav-pill" onclick="showSection('youthLogin')">Gənc Girişi</button>
-            <button class="nav-pill" onclick="showSection('employerLogin')">İşəgötürən Girişi</button>
-            <button class="nav-pill" onclick="showSection('adminLogin')">Admin Girişi</button>
-            <button class="nav-pill" onclick="showSection('training')">Təlimlər</button>
-        </div>
+<div class="container">
+  <div class="header">
+    <div class="header-badge">Elektronikanın Əsasları</div>
+    <h1>İnteraktiv Test Sistemi</h1>
+    <p>Hər test üçün 50 təsadüfi sual · AI cavab yoxlaması</p>
+  </div>
 
-        <!-- Home Section -->
-        <div id="home" class="section active">
-            <div class="card">
-                <h2 class="card-title">Cari Vakansiyalar</h2>
-                <div id="vacancyList" class="grid">
-                    <div class="spinner"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Youth Login Section -->
-        <div id="youthLogin" class="section">
-            <div class="card">
-                <h2 class="card-title">Əlilliyi Olan Gənc Girişi</h2>
-                
-                <div class="login-toggle">
-                    <div class="toggle-btn active" onclick="showYouthForm('login')">Daxil Ol</div>
-                    <div class="toggle-btn" onclick="showYouthForm('register')">Qeydiyyat</div>
-                </div>
-
-                <!-- Registration Form -->
-                <div id="youthRegisterForm">
-                    <div class="form-group">
-                        <label>Ad *</label>
-                        <input type="text" id="youthName" placeholder="Adınız">
-                    </div>
-                    <div class="form-group">
-                        <label>Soyad *</label>
-                        <input type="text" id="youthSurname" placeholder="Soyadınız">
-                    </div>
-                    <div class="form-group">
-                        <label>Doğum Tarixi *</label>
-                        <input type="date" id="youthBirthdate">
-                    </div>
-                    <div class="grid grid-2">
-                        <div class="form-group">
-                            <label>Şəhər *</label>
-                            <select id="youthDistrict">
-                                <option value="">Seçin</option>
-                                <option value="Bakı">Bakı</option>
-                                <option value="Gəncə">Gəncə</option>
-                                <option value="Sumqayıt">Sumqayıt</option>
-                                <option value="Mingəçevir">Mingəçevir</option>
-                                <option value="Şəki">Şəki</option>
-                                <option value="Lənkəran">Lənkəran</option>
-                                <option value="Naxçıvan">Naxçıvan</option>
-                                <option value="Şirvan">Şirvan</option>
-                                <option value="Ağdam">Ağdam</option>
-                                <option value="Ağdaş">Ağdaş</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Ünvan *</label>
-                            <input type="text" id="youthCity" placeholder="Küçə, ev nömrəsi">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label>Şifrə *</label>
-                        <input type="password" id="youthPassword" placeholder="Şifrə yaradın">
-                    </div>
-                    <button class="btn btn-success" onclick="registerYouth()">Qeydiyyatdan Keç</button>
-                </div>
-
-                <!-- Login Form -->
-                <div id="youthLoginForm" class="hidden">
-                    <div class="form-group">
-                        <label>Ad və Soyad</label>
-                        <input type="text" id="youthLoginName" placeholder="Ad Soyad">
-                    </div>
-                    <div class="form-group">
-                        <label>Şifrə</label>
-                        <input type="password" id="youthLoginPassword" placeholder="Şifrəniz">
-                    </div>
-                    <button class="btn" onclick="loginYouth()">Daxil Ol</button>
-                </div>
-
-                <div id="youthMessage"></div>
-            </div>
-
-            <!-- Youth Dashboard (after login) -->
-            <div id="youthDashboard" class="hidden">
-                <div class="card">
-                    <h2 class="card-title">Bacarıqlarınızı Əlavə Edin</h2>
-                    <div class="form-group">
-                        <label>Bacarıq Növü</label>
-                        <select id="skillType">
-                            <option value="Əl İşləri">Əl İşləri</option>
-                            <option value="Rəsm">Rəsm</option>
-                            <option value="Dizayn">Dizayn</option>
-                            <option value="Musiqi">Musiqi</option>
-                            <option value="Proqramlaşdırma">Proqramlaşdırma</option>
-                            <option value="Digər">Digər</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Təsvir</label>
-                        <textarea id="skillDescription" placeholder="Bacarığınız haqqında məlumat"></textarea>
-                    </div>
-                    <div class="form-group">
-                        <label class="file-upload" for="skillFile">
-                            📁 Fayl yükləyin (şəkil, video və ya sənəd)
-                            <input type="file" id="skillFile" accept="image/*,video/*,.pdf,.doc,.docx">
-                        </label>
-                    </div>
-                    <button class="btn btn-secondary" onclick="addSkill()">Bacarıq Əlavə Et</button>
-                </div>
-
-                <div class="card">
-                    <h2 class="card-title">Mənim Bacarıqlarım</h2>
-                    <div id="mySkills" class="skills-gallery">
-                        <p class="text-light">Hələ bacarıq əlavə etməmisiniz</p>
-                    </div>
-                </div>
-
-                <button class="btn btn-accent" onclick="logoutYouth()">Çıxış</button>
-            </div>
-        </div>
-
-        <!-- Employer Login Section -->
-        <div id="employerLogin" class="section">
-            <div class="card">
-                <h2 class="card-title">İşəgötürən Girişi</h2>
-                
-                <div class="login-toggle">
-                    <div class="toggle-btn active" onclick="showEmployerForm('login')">Daxil Ol</div>
-                    <div class="toggle-btn" onclick="showEmployerForm('register')">Qeydiyyat</div>
-                </div>
-
-                <!-- Registration Form -->
-                <div id="employerRegisterForm">
-                    <div class="form-group">
-                        <label>Şirkət Adı *</label>
-                        <input type="text" id="companyName" placeholder="Şirkət adı">
-                    </div>
-                    <div class="form-group">
-                        <label>Əlaqə Şəxsi *</label>
-                        <input type="text" id="contactPerson" placeholder="Ad Soyad">
-                    </div>
-                    <div class="form-group">
-                        <label>Mobil Nömrə *</label>
-                        <input type="tel" id="employerPhone" placeholder="+994 XX XXX XX XX">
-                    </div>
-                    <div class="form-group">
-                        <label>Şifrə *</label>
-                        <input type="password" id="employerPassword" placeholder="Şifrə yaradın">
-                    </div>
-                    <button class="btn btn-success" onclick="registerEmployer()">Qeydiyyatdan Keç</button>
-                </div>
-
-                <!-- Login Form -->
-                <div id="employerLoginForm" class="hidden">
-                    <div class="form-group">
-                        <label>Mobil Nömrə</label>
-                        <input type="tel" id="employerLoginPhone" placeholder="+994 XX XXX XX XX">
-                    </div>
-                    <div class="form-group">
-                        <label>Şifrə</label>
-                        <input type="password" id="employerLoginPassword" placeholder="Şifrəniz">
-                    </div>
-                    <button class="btn" onclick="loginEmployer()">Daxil Ol</button>
-                </div>
-
-                <div id="employerMessage"></div>
-            </div>
-
-            <!-- Employer Dashboard -->
-            <div id="employerDashboard" class="hidden">
-                <div class="card">
-                    <h2 class="card-title">Yeni Vakansiya Əlavə Et</h2>
-                    <div class="form-group">
-                        <label>Vəzifə Adı</label>
-                        <input type="text" id="jobTitle" placeholder="Məs: Dizayner, Proqramçı">
-                    </div>
-                    <div class="form-group">
-                        <label>Təsvir</label>
-                        <textarea id="jobDescription" placeholder="İş haqqında ətraflı məlumat"></textarea>
-                    </div>
-                    <div class="grid grid-2">
-                        <div class="form-group">
-                            <label>Şəhər</label>
-                            <select id="jobDistrict">
-                                <option value="">Seçin</option>
-                                <option value="Bakı">Bakı</option>
-                                <option value="Gəncə">Gəncə</option>
-                                <option value="Sumqayıt">Sumqayıt</option>
-                                <option value="Mingəçevir">Mingəçevir</option>
-                                <option value="Şəki">Şəki</option>
-                                <option value="Lənkəran">Lənkəran</option>
-                                <option value="Naxçıvan">Naxçıvan</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Ünvan</label>
-                            <input type="text" id="jobCity" placeholder="Küçə, bina">
-                        </div>
-                    </div>
-                    <div class="grid grid-2">
-                        <div class="form-group">
-                            <label>İş Növü</label>
-                            <select id="jobType">
-                                <option value="Tam Ştat">Tam Ştat</option>
-                                <option value="Part-time">Part-time</option>
-                                <option value="Uzaqdan">Uzaqdan</option>
-                                <option value="Freelance">Freelance</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>Maaş (AZN)</label>
-                            <input type="text" id="jobSalary" placeholder="Məs: 800-1200">
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary" onclick="addVacancy()">Vakansiya Əlavə Et</button>
-                </div>
-
-                <div class="card">
-                    <h2 class="card-title">Gənclərin Bacarıqlarına Baxın</h2>
-                    <div id="allSkills" class="skills-gallery">
-                        <div class="spinner"></div>
-                    </div>
-                </div>
-
-                <button class="btn btn-accent" onclick="logoutEmployer()">Çıxış</button>
-            </div>
-        </div>
-
-        <!-- Admin Login Section -->
-        <div id="adminLogin" class="section">
-            <div class="card">
-                <h2 class="card-title">Admin Girişi</h2>
-                <div class="form-group">
-                    <label>Admin Kod</label>
-                    <input type="password" id="adminCode" placeholder="Admin kodunu daxil edin">
-                </div>
-                <button class="btn" onclick="loginAdmin()">Daxil Ol</button>
-                <div id="adminMessage"></div>
-            </div>
-
-            <!-- Admin Dashboard -->
-            <div id="adminDashboard" class="hidden">
-                <div class="card">
-                    <h2 class="card-title">Admin Panel</h2>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Vakansiyalar</h3>
-                    <div id="adminVacancies"></div>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Qeydiyyatlı Gənclər</h3>
-                    <div id="adminYouths"></div>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Qeydiyyatlı İşəgötürənlər</h3>
-                    <div id="adminEmployers"></div>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Bacarıqlar</h3>
-                    <div id="adminSkills"></div>
-                    
-                    <h3 style="margin-top: 2rem; color: var(--primary);">Bütün Təlimlər</h3>
-                    <div id="adminTrainings"></div>
-                </div>
-                <button class="btn btn-accent" onclick="logoutAdmin()">Çıxış</button>
-            </div>
-        </div>
-
-        <!-- Training Section -->
-        <div id="training" class="section">
-            <div class="card">
-                <h2 class="card-title">Təlimlər</h2>
-                
-                <div class="login-toggle">
-                    <div class="toggle-btn active" onclick="showTrainingForm('view')">Mövcud Təlimlər</div>
-                    <div class="toggle-btn" onclick="showTrainingForm('create')">Təlim Yarat</div>
-                </div>
-
-                <!-- View Trainings -->
-                <div id="viewTrainings">
-                    <div id="trainingList">
-                        <div class="spinner"></div>
-                    </div>
-                </div>
-
-                <!-- Create Training -->
-                <div id="createTraining" class="hidden">
-                    <div class="form-group">
-                        <label>Təlimçi Adı</label>
-                        <input type="text" id="trainerName" placeholder="Ad Soyad">
-                    </div>
-                    <div class="form-group">
-                        <label>Təlim Mövzusu</label>
-                        <input type="text" id="trainingTopic" placeholder="Məs: Qrafik Dizayn, Proqramlaşdırma">
-                    </div>
-                    <div class="form-group">
-                        <label>Təsvir</label>
-                        <textarea id="trainingDescription" placeholder="Təlim haqqında ətraflı məlumat"></textarea>
-                    </div>
-                    <div class="grid grid-2">
-                        <div class="form-group">
-                            <label>Başlama Tarixi</label>
-                            <input type="date" id="trainingStartDate">
-                        </div>
-                        <div class="form-group">
-                            <label>Müddət (saat)</label>
-                            <input type="text" id="trainingDuration" placeholder="Məs: 40">
-                        </div>
-                    </div>
-                    <button class="btn btn-secondary" onclick="createTraining()">Təlim Yarat</button>
-                </div>
-            </div>
-        </div>
+  <div class="stats-bar">
+    <div class="stat">
+      <div class="stat-value" id="stat-total">50</div>
+      <div class="stat-label">Sual</div>
     </div>
+    <div class="stat">
+      <div class="stat-value" id="stat-answered" style="color:var(--accent2)">0</div>
+      <div class="stat-label">Cavablandı</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="stat-correct" style="color:var(--success)">—</div>
+      <div class="stat-label">Doğru</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value" id="stat-wrong" style="color:var(--danger)">—</div>
+      <div class="stat-label">Yanlış</div>
+    </div>
+  </div>
 
-    <script>
-        // LocalStorage Database Helper Functions
-        const DB = {
-            get: (key) => {
-                const data = localStorage.getItem(key);
-                return data ? JSON.parse(data) : null;
-            },
-            set: (key, value) => {
-                localStorage.setItem(key, JSON.stringify(value));
-            },
-            push: (key, value) => {
-                const data = DB.get(key) || {};
-                const id = Date.now().toString() + Math.random().toString(36).substr(2, 9);
-                data[id] = value;
-                DB.set(key, data);
-                return id;
-            },
-            update: (key, id, value) => {
-                const data = DB.get(key) || {};
-                if (data[id]) {
-                    data[id] = { ...data[id], ...value };
-                    DB.set(key, data);
-                }
-            },
-            delete: (key, id) => {
-                const data = DB.get(key) || {};
-                delete data[id];
-                DB.set(key, data);
-            }
-        };
+  <div class="progress-wrap">
+    <span class="progress-text">Tamamlanma</span>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progress-fill"></div>
+    </div>
+    <span class="progress-text" id="progress-pct">0%</span>
+  </div>
 
-        // Global variables
-        window.currentYouth = null;
-        window.currentEmployer = null;
-        window.isAdmin = false;
+  <div id="results-card" class="results-card">
+    <div class="results-score" id="res-score">0%</div>
+    <div class="results-label">Nəticə</div>
+    <div class="results-details">
+      <div class="result-item">
+        <div class="result-num ok" id="res-correct">0</div>
+        <div class="result-lbl">Doğru</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num bad" id="res-wrong">0</div>
+        <div class="result-lbl">Yanlış</div>
+      </div>
+      <div class="result-item">
+        <div class="result-num skip" id="res-skip">0</div>
+        <div class="result-lbl">Cavabsız</div>
+      </div>
+    </div>
+    <button class="btn-new-quiz" onclick="startNewQuiz()">🔄 Yeni Test</button>
+  </div>
 
-        // Navigation
-        window.showSection = function(sectionId) {
-            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
-            document.getElementById(sectionId).classList.add('active');
-            event.target.classList.add('active');
+  <form id="quiz-form">
+    <div id="questions-container"></div>
+    <div class="submit-area">
+      <button type="button" class="btn-submit" id="submit-btn" onclick="submitQuiz()">
+        ✓ Cavabları Yoxla
+      </button>
+    </div>
+  </form>
+</div>
 
-            if (sectionId === 'home') {
-                loadVacancies();
-            } else if (sectionId === 'training') {
-                loadTrainings();
-            }
-        };
+<script>
+const ALL_QUESTIONS = [{"num": 1, "text": "Which electronic devices below refers to vacuum electronics? (Multiple answer)", "options": [{"key": "a", "text": "Semiconductor devices"}, {"key": "b", "text": "Electron beam devices"}, {"key": "c", "text": "Microprocessors"}, {"key": "d", "text": "Lasers"}, {"key": "e", "text": "Optical communication devices"}, {"key": "f", "text": "Electron lamps."}]}, {"num": 2, "text": "Which electronic devices below refers to solid state electronics? (Multiple answer)", "options": [{"key": "a", "text": "Optical communication devices"}, {"key": "b", "text": "Electron lamps"}, {"key": "c", "text": "Microprocessors"}, {"key": "d", "text": "Electron beam devices"}, {"key": "e", "text": "Semiconductor devices"}, {"key": "f", "text": "Lasers"}]}, {"num": 3, "text": "Which electronic devices below refers to quantum electronics?", "options": [{"key": "a", "text": "Microprocessors"}, {"key": "b", "text": "Semiconductor devices"}, {"key": "c", "text": "Electron lamps"}, {"key": "d", "text": "Lasers"}, {"key": "e", "text": "Electron beam devices"}]}, {"num": 4, "text": "Which electronic devices below refers to quantum electronics?", "options": [{"key": "a", "text": "Microprocessors"}, {"key": "b", "text": "Semiconductor devices"}, {"key": "c", "text": "Electron lamps"}, {"key": "d", "text": "Electron beam devices"}, {"key": "e", "text": "Optical communication devices"}]}, {"num": 5, "text": "Resistivity of Carbon is…", "options": [{"key": "a", "text": "6.4 x 10 2 (Ω.m)."}, {"key": "b", "text": "6 x 1010 (Ω.m)."}, {"key": "c", "text": "1.6 x 10 -5 (Ω.m)."}, {"key": "d", "text": "3.5 x 10 -5 (Ω.m)."}, {"key": "e", "text": "4.6 x 10 -1 (Ω.m)."}]}, {"num": 6, "text": "Resistivity of Pure Germanium is…", "options": [{"key": "b", "text": "6.4 x 10 2 (Ω.m)."}, {"key": "c", "text": "3.5 x 10 -5 (Ω.m)."}, {"key": "d", "text": "1.6 x 10 -5 (Ω.m)."}]}, {"num": 7, "text": "Resistivity of Pure silicon is…", "options": [{"key": "a", "text": "3.5 x 10 -5 (Ω.m)."}, {"key": "b", "text": "1.6 x 10 -5 (Ω.m)."}, {"key": "c", "text": "6 x 1010 (Ω.m)."}, {"key": "d", "text": "4.6 x 10 -1 (Ω.m)."}, {"key": "e", "text": "6.4 x 10 2 (Ω.m)."}]}, {"num": 8, "text": "Resistivity of Glass is…", "options": [{"key": "a", "text": "6 x 1010 (Ω.m)."}, {"key": "b", "text": "6.4 x 10 2 (Ω.m)."}, {"key": "c", "text": "1.6 x 10 -5 (Ω.m)."}, {"key": "d", "text": "4.6 x 10 -1 (Ω.m)."}, {"key": "e", "text": "3.5 x 10 -5 (Ω.m)."}]}, {"num": 9, "text": "Resistivity of Silver is…", "options": [{"key": "a", "text": "6.4 x 10 2 (Ω.m)."}, {"key": "b", "text": "6 x 1010 (Ω.m)."}, {"key": "c", "text": "1.6 x 10 -5 (Ω.m)."}, {"key": "e", "text": "3.5 x 10 -5 (Ω.m)."}]}, {"num": 10, "text": "The “donors” in semiconductor material are… Kursun idarə edilməsi", "options": [{"key": "a", "text": "Trivalent impurity atoms"}, {"key": "b", "text": "Holes"}, {"key": "c", "text": "Pentavalent impurity atoms"}, {"key": "d", "text": "Free electrons"}]}, {"num": 11, "text": "Intrinsic semiconductor materials have…", "options": [{"key": "a", "text": "pentavalent atoms added"}, {"key": "b", "text": "conduction by means of doping"}, {"key": "c", "text": "covalent bonds forming a tetrahedral structure"}, {"key": "d", "text": "a resistance which increases with increase of temperature"}]}, {"num": 12, "text": "Which of below materials are conducting the current? (Multiple answers)", "options": [{"key": "a", "text": "Introduced into the Silicon an “Trivalent” impurity atom such as Aluminium, Boron or Indium, crystalline"}, {"key": "b", "text": "Intrinsic semiconductors of Silicon, this is chemically pure."}, {"key": "c", "text": "Intrinsic semiconductors of Germanium, this is chemically pure"}, {"key": "d", "text": "3. Introduced into the Silicon an “Pentavalent” impurity atom such as Arsenic, Antimony or Phosphorus,"}, {"key": "e", "text": "Introduced into the Germanium an “Pentavalent” impurity atom such as Arsenic, Antimony or"}, {"key": "f", "text": "Introduced into the Germanium an “Trivalent” impurity atom such as Aluminium, Boron or Indium,"}]}, {"num": 13, "text": "P-type semi-conductor material is… (multiple answers)", "options": [{"key": "a", "text": "Introduced into the Germanium an “Pentavalent” impurity atom such as Arsenic, Antimony or"}, {"key": "b", "text": "Intrinsic semiconductors of Germanium, this is chemically pure"}, {"key": "c", "text": "Introduced into the Silicon an “Trivalent” impurity atom such as Aluminium, Boron or Indium, crystalline"}, {"key": "d", "text": "Introduced into the Silicon an “Pentavalent” impurity atom such as Arsenic, Antimony or Phosphorus,"}, {"key": "e", "text": "Introduced into the Germanium an “Trivalent” impurity atom such as Aluminium, Boron or Indium,"}, {"key": "f", "text": "Intrinsic semiconductors of Silicon, this is chemically pure."}]}, {"num": 14, "text": "The “Minority Carriers” in P-type semiconductor material are…", "options": [{"key": "a", "text": "Pentavalent impurity atoms"}, {"key": "b", "text": "Holes"}, {"key": "c", "text": "Free electrons"}, {"key": "d", "text": "Trivalent impurity atoms"}]}, {"num": 15, "text": "Which statement is false? Free electrons in an n-type material…", "options": [{"key": "a", "text": "exist in the same numbers as the holes in the n-type material"}, {"key": "b", "text": "diffuse into the p-type material when a p-n junction is formed"}, {"key": "c", "text": "as a result of the diffusion process leave the n-type material positively charged"}, {"key": "d", "text": "are majority carriers"}]}, {"num": 16, "text": "If, an impurity is introduced that has five electrons in its valence shell to the pure silicon valence shell…", "options": [{"key": "a", "text": "the absence of the fourth electron needed for proper covalent bonding will produce a number of spaces"}, {"key": "b", "text": "the electrons are rigidly bonded together and the material has the properties of an insulator"}, {"key": "c", "text": "free electrons become available for use as charge carriers and they can be made to move through the"}]}, {"num": 17, "text": "The “Majority Carriers” in N-type semiconductor material are…", "options": [{"key": "a", "text": "Pentavalent impurity atoms"}, {"key": "b", "text": "Trivalent impurity atoms"}, {"key": "c", "text": "Free electrons"}, {"key": "d", "text": "Holes"}]}, {"num": 18, "text": "Which figure represents semiconductor material as an insulator?", "options": [{"key": "a", "text": "Figure 2"}, {"key": "b", "text": "Figure 1"}, {"key": "c", "text": "Figure 3"}]}, {"num": 19, "text": "Which figure represents semiconductor material as a p-type conductor?", "options": [{"key": "a", "text": "Figure 1"}, {"key": "b", "text": "Figure 3"}, {"key": "c", "text": "Figure 2"}]}, {"num": 20, "text": "In a pure silicon lattice…", "options": [{"key": "a", "text": "free electrons become available for use as charge carriers and they can be made to move through the"}, {"key": "b", "text": "the electrons are rigidly bonded together and the material has the properties of an insulator"}, {"key": "c", "text": "the absence of the fourth electron needed for proper covalent bonding will produce a number of spaces"}]}, {"num": 21, "text": "Which figure represents semiconductor material as an n-type conductor?", "options": [{"key": "a", "text": "Figure 3"}, {"key": "b", "text": "Figure 2"}, {"key": "c", "text": "Figure 1"}]}, {"num": 22, "text": "Which statement is false? When a silicon p-n junction diode is reverse biased…", "options": [{"key": "a", "text": "C: current type is due to minority carriers"}, {"key": "b", "text": "A: a constant current flow over a large range of voltages"}, {"key": "c", "text": "D: the magnitude of the reverse current flow is usually less than 1 µ A"}, {"key": "d", "text": "B: current flow is due to the electrons in the n-type material"}]}, {"num": 23, "text": "Which statement is true? Pentavalent impurities…", "options": [{"key": "a", "text": "are introduced by adding aluminium atoms to a semiconductor material"}, {"key": "b", "text": "increase the conduction of a semiconductor material"}, {"key": "c", "text": "decreese the conduction of a semiconductor material"}, {"key": "d", "text": "have three valency electrons"}]}, {"num": 24, "text": "Which statement is false? Trivalent impurities…", "options": [{"key": "a", "text": "can be introduced to a semiconductor material by adding antimony atoms to it"}, {"key": "b", "text": "introduce holes when added to a semi-conductor material"}, {"key": "c", "text": "have three valency electrons"}, {"key": "d", "text": "increase the conductivity of a semiconductor material when added to it"}]}, {"num": 25, "text": "N-type semi-conductor material is… (multiple answers)", "options": [{"key": "a", "text": "Intrinsic semiconductors of Germanium, this is chemically pure"}, {"key": "b", "text": "Introduced into the Silicon an “Trivalent” impurity atom such as Aluminium, Boron or Indium, crystalline"}, {"key": "c", "text": "Introduced into the Silicon an “Pentavalent” impurity atom such as Arsenic, Antimony or Phosphorus,"}, {"key": "d", "text": "Introduced into the Germanium an “Pentavalent” impurity atom such as Arsenic, Antimony or"}, {"key": "e", "text": "Introduced into the Germanium an “Trivalent” impurity atom such as Aluminium, Boron or Indium,"}, {"key": "f", "text": "Intrinsic semiconductors of Silicon, this is chemically pure."}]}, {"num": 26, "text": "Minority carriers in the p-type material are…", "options": [{"key": "a", "text": "The relatively few holes produced by intrinsic action"}, {"key": "b", "text": "The relatively few mobile electrons produced by intrinsic action"}, {"key": "c", "text": "the potential difference across the p-n junction"}, {"key": "d", "text": "the area in the region of the junction, which becomes depleted of holes and electrons due to electronhole recombination"}, {"key": "e", "text": "a piece of semiconductor material in which part of the material is p-type and part are n-type"}, {"key": "f", "text": "the donated electrons in the n-type material and are the acceptor holes in the p-type material"}]}, {"num": 27, "text": "depletion layer is…", "options": [{"key": "a", "text": "the area in the region of the junction, which becomes depleted of holes and electrons due to electronhole recombination"}, {"key": "b", "text": "the donated electrons in the n-type material and are the acceptor holes in the p-type material"}, {"key": "c", "text": "a piece of semiconductor material in which part of the material is p-type and part are n-type"}, {"key": "d", "text": "the potential difference across the p-n junction"}]}, {"num": 28, "text": "contact potential is…", "options": [{"key": "a", "text": "a piece of semiconductor material in which part of the material is p-type and part are n-type"}, {"key": "b", "text": "the potential difference across the p-n junction"}, {"key": "c", "text": "the donated electrons in the n-type material and are the acceptor holes in the p-type material"}, {"key": "d", "text": "the area in the region of the junction, which becomes depleted of holes and electrons due to electronhole recombination"}]}, {"num": 29, "text": "Minority carriers in the n-type material are…", "options": [{"key": "a", "text": "The relatively few mobile electrons in the p-type material produced by intrinsic action"}, {"key": "b", "text": "a piece of semiconductor material in which part of the material is p-type and part are n-type"}, {"key": "c", "text": "the area in the region of the junction, which becomes depleted of holes and electrons due to electronhole recombination"}, {"key": "d", "text": "The relatively few holes produced by intrinsic action"}, {"key": "e", "text": "the donated electrons in the n-type material and are the acceptor holes in the p-type material"}, {"key": "f", "text": "the potential difference across the p-n junction"}]}, {"num": 38, "text": "What is standard Peak-to peak value (VP-P) of commercial power in our country?", "options": [{"key": "a", "text": "198 V"}, {"key": "b", "text": "622 V"}, {"key": "c", "text": "311 V"}, {"key": "d", "text": "60 Hz"}, {"key": "e", "text": "50 Hz"}, {"key": "f", "text": "20 msec"}, {"key": "g", "text": "220 V"}]}, {"num": 39, "text": "What is standard Frequency of commercial power in our country?", "options": [{"key": "a", "text": "20 msec"}, {"key": "b", "text": "311 V"}, {"key": "c", "text": "60 Hz"}, {"key": "d", "text": "198 V"}, {"key": "e", "text": "622 V"}, {"key": "f", "text": "220 V"}, {"key": "g", "text": "50 Hz"}]}, {"num": 40, "text": "What is standard Periodic time of commercial power in our country?", "options": [{"key": "a", "text": "60 Hz"}, {"key": "b", "text": "622 V"}, {"key": "c", "text": "50 Hz"}, {"key": "d", "text": "311 V"}, {"key": "e", "text": "20 msec"}, {"key": "f", "text": "198 V"}, {"key": "g", "text": "220 V"}]}, {"num": 45, "text": "For a Single-Phase half-wave rectifier with pulsating DC the average value of voltage is…", "options": [{"key": "a", "text": "0.707*VMAX"}, {"key": "b", "text": "0.827*VMAX"}, {"key": "c", "text": "0.318 *VMAX"}, {"key": "d", "text": "0.637*VMAX"}, {"key": "e", "text": "1.65*VMAX"}, {"key": "f", "text": "1.17*vMAX"}]}, {"num": 46, "text": "For a Single Phase full-wave rectifier with pulsating DC the average value of voltage is…", "options": [{"key": "a", "text": "0.707*VMAX"}, {"key": "b", "text": "0.827*VMAX"}, {"key": "c", "text": "1.17*vMAX"}, {"key": "d", "text": "1.65*VMAX"}, {"key": "e", "text": "0.637*VMAX"}, {"key": "f", "text": "0.318 *VMAX"}]}, {"num": 51, "text": "In the positive half-cycle, the current of bridge rectifier flows as…", "options": [{"key": "a", "text": "Positive (higher) point of source – D1 – Load – D2 - negative (lower) point of source"}, {"key": "b", "text": "Positive (lower) point of source – D2 – D4 –negative (higher) point of source"}, {"key": "c", "text": "Positive (higher) point of source – D1 – D3 – negative (lower) point of source"}, {"key": "d", "text": "Positive (lower) point of source – D1 – Load – D4 - negative (higher) point of source"}]}, {"num": 53, "text": "In the Positive half-cycle (point A positive) current of rectifier with multiple winding transformer flows as…", "options": [{"key": "a", "text": "A – D1 – D2 –B"}, {"key": "b", "text": "A – D1 – RL – C"}, {"key": "c", "text": "B – D2 – D1 –A"}, {"key": "d", "text": "B – D2 – RL – C"}]}, {"num": 54, "text": "In the Negative half-cycle (point B positive) current of rectifier with multiple winding transformer flows as…", "options": [{"key": "a", "text": "A – D1 – RL – C"}, {"key": "b", "text": "A – D1 – D2 –B"}, {"key": "c", "text": "B – D2 – RL – C"}, {"key": "d", "text": "B – D2 – D1 –A"}]}, {"num": 55, "text": "In the negative half-cycle, the current of bridge rectifier flows as…", "options": [{"key": "a", "text": "Positive (lower) point of source – D3 – Load – D4 - negative (higher) point of source"}, {"key": "b", "text": "Positive (lower) point of source – D2 – D4 –negative (higher) point of source"}, {"key": "c", "text": "Positive (higher) point of source – D1 – Load – D2 - negative (lower) point of source"}, {"key": "d", "text": "Positive (higher) point of source – D1 – D3 – negative (lower) point of source"}]}, {"num": 59, "text": "The “acceptors” in semiconductor material are…", "options": [{"key": "a", "text": "Trivalent impurity atoms"}, {"key": "b", "text": "Holes"}, {"key": "c", "text": "Pentavalent impurity atoms"}, {"key": "d", "text": "Free electrons"}]}, {"num": 60, "text": "Which of below materials are insulator? (Multiple answers)", "options": [{"key": "a", "text": "Introduced into the Silicon an “Trivalent” impurity atom such as Aluminium, Boron or Indium, crystalline"}, {"key": "b", "text": "3. Introduced into the Silicon an “Pentavalent” impurity atom such as Arsenic, Antimony or Phosphorus,"}, {"key": "c", "text": "Intrinsic semiconductors of Silicon, this is chemically pure."}, {"key": "d", "text": "Introduced into the Germanium an “Pentavalent” impurity atom such as Arsenic, Antimony or"}, {"key": "e", "text": "Intrinsic semiconductors of Germanium, this is chemically pure"}, {"key": "f", "text": "Introduced into the Germanium an “Trivalent” impurity atom such as Aluminium, Boron or Indium,"}]}, {"num": 61, "text": "Which statement is true? In pure silicon…", "options": [{"key": "a", "text": "conduction is due to there being more electrons than holes"}, {"key": "b", "text": "the holes and electrons exist in equal numbers"}, {"key": "c", "text": "the electrons are the majority carriers"}, {"key": "d", "text": "the holes are the majority carriers"}]}, {"num": 62, "text": "Which statement is true? Example of n-type impurity is… (Multiple answer)", "options": [{"key": "a", "text": "antimony"}, {"key": "b", "text": "indium arsenide"}, {"key": "c", "text": "arsenic"}, {"key": "d", "text": "Indium"}, {"key": "e", "text": "phosphorus"}, {"key": "f", "text": "boron"}, {"key": "g", "text": "aluminium"}]}, {"num": 64, "text": "Rectifier diodes …", "options": [{"key": "a", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "b", "text": "require consistent forward characteristics with low forward voltage drop"}, {"key": "c", "text": "are heavily doped silicon diodes that, exhibit an abrupt reverse breakdown at relatively low voltages"}, {"key": "d", "text": "are three terminal devices which can be used for switching and a.c. power control."}]}, {"num": 65, "text": "Which statement is false? Examples of semiconductor materials include… (multiple answer)", "options": [{"key": "a", "text": "indium arsenide"}, {"key": "b", "text": "gallium arsenide"}, {"key": "c", "text": "indium"}, {"key": "d", "text": "phosphorus"}, {"key": "e", "text": "arsenic"}, {"key": "f", "text": "silicon"}, {"key": "g", "text": "germanium"}]}, {"num": 66, "text": "What statement is false? Power diode…", "options": [{"key": "a", "text": "has high forward current capability of up to several hundred amps (KA)"}, {"key": "b", "text": "has a much larger PN junction area"}, {"key": "c", "text": "is suitable for high frequency applications above 1MHz"}, {"key": "d", "text": "has reverse blocking voltage of up to several thousand volts (KV)"}]}, {"num": 67, "text": "What is standard RMS value (VRMS) of commercial power in our country?", "options": [{"key": "a", "text": "622 V"}, {"key": "b", "text": "198 V"}, {"key": "c", "text": "220 V"}, {"key": "d", "text": "60 Hz"}, {"key": "e", "text": "311 V"}, {"key": "f", "text": "20 msec"}, {"key": "g", "text": "50 Hz"}]}, {"num": 69, "text": "What is standard Average value (VAVE) of commercial power in our country?", "options": [{"key": "a", "text": "60 Hz"}, {"key": "b", "text": "20 msec"}, {"key": "c", "text": "50 Hz"}, {"key": "d", "text": "198 V"}, {"key": "e", "text": "220 V"}, {"key": "f", "text": "311 V"}, {"key": "g", "text": "622 V"}]}, {"num": 70, "text": "What is definition of the peak or maximum value of symmetrical alternating voltage waveform?", "options": [{"key": "a", "text": "Measured from maximum (positive) to minimum (negative) values of alternating waveform"}, {"key": "b", "text": "is the average of all the instantaneous values of an alternating voltage over one complete cycle and"}, {"key": "c", "text": "is also known as the effective value and is defined in terms of the equivalent heating effect of direct"}, {"key": "d", "text": "Attained by an alternating waveform during one cycle."}]}, {"num": 71, "text": "Signal diodes …", "options": [{"key": "a", "text": "are three terminal devices which can be used for switching and a.c. power control."}, {"key": "b", "text": "are heavily doped silicon diodes that, exhibit an abrupt reverse breakdown at relatively low voltages"}, {"key": "c", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "d", "text": "require consistent forward characteristics with low forward voltage drop"}]}, {"num": 72, "text": "Zener diodes …", "options": [{"key": "a", "text": "require consistent forward characteristics with low forward voltage drop"}, {"key": "b", "text": "are heavily doped silicon diodes that, exhibit an abrupt reverse breakdown at relatively low voltages"}, {"key": "c", "text": "are three terminal devices which can be used for switching and a.c. power control."}, {"key": "d", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}]}, {"num": 73, "text": "Light emitting diodes (LED) …", "options": [{"key": "a", "text": "has the variation of capacitance of the depletion region from about 50 pF to 10 pF as the reverse"}, {"key": "b", "text": "operate with high efficiency in switched-mode power supplies at frequencies of up to 1MHz. Also"}, {"key": "c", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "d", "text": "are using as general purpose indicators and lighting lamps"}]}, {"num": 75, "text": "Varactor diodes …", "options": [{"key": "a", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "b", "text": "has the variation of capacitance of the depletion region from about 50 pF to 10 pF as the reverse"}, {"key": "c", "text": "are using as general purpose indicators and lighting lamps"}, {"key": "d", "text": "operate with high efficiency in switched-mode power supplies at frequencies of up to 1MHz. Also"}]}, {"num": 76, "text": "In common emitter mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "emitter of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "collector of transistor"}, {"key": "e", "text": "gate of transistor"}]}, {"num": 77, "text": "In common collector mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "source of transistor"}, {"key": "b", "text": "emitter of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "gate of transistor"}, {"key": "e", "text": "collector of transistor"}]}, {"num": 78, "text": "In common base mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "collector of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "emitter of transistor"}, {"key": "e", "text": "gate of transistor"}]}, {"num": 79, "text": "In common emitter mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "emitter of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "gate of transistor"}, {"key": "e", "text": "collector of transistor"}]}, {"num": 80, "text": "In common collector mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "gate of transistor"}, {"key": "b", "text": "emitter of transistor"}, {"key": "c", "text": "collector of transistor"}, {"key": "d", "text": "base of transistor"}, {"key": "e", "text": "source of transistor"}]}, {"num": 81, "text": "In common base mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "collector of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "emitter of transistor"}, {"key": "d", "text": "base of transistor"}, {"key": "e", "text": "gate of transistor"}]}, {"num": 82, "text": "In common source mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "source of transistor"}, {"key": "b", "text": "collector of transistor"}, {"key": "c", "text": "gate of transistor"}, {"key": "d", "text": "base of transistor"}, {"key": "e", "text": "emitter of transistor"}]}, {"num": 83, "text": "In common drain mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "gate of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "emitter of transistor"}, {"key": "d", "text": "collector of transistor"}, {"key": "e", "text": "base of transistor"}]}, {"num": 84, "text": "In common gate mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "gate of transistor"}, {"key": "b", "text": "collector of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "emitter of transistor"}]}, {"num": 85, "text": "In common source mode of field effect transistor (FET) amplifier output signal applies on the…", "options": [{"key": "a", "text": "drain of transistor"}, {"key": "b", "text": "gate of transistor"}, {"key": "c", "text": "source of transistor"}, {"key": "d", "text": "collector of transistor"}, {"key": "e", "text": "emitter of transistor"}, {"key": "f", "text": "base of transistor"}]}, {"num": 86, "text": "In common drain mode of field effect transistor (FET) amplifier output signal applies on the…", "options": [{"key": "a", "text": "source of transistor"}, {"key": "b", "text": "gate of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "emitter of transistor"}, {"key": "e", "text": "collector of transistor"}]}, {"num": 87, "text": "In common gate mode of field effect transistor (FET) amplifier output signal applies on the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "drain of transistor"}, {"key": "c", "text": "collector of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "emitter of transistor"}, {"key": "f", "text": "gate of transistor"}]}, {"num": 91, "text": "What presented in Figure?", "options": [{"key": "a", "text": "the basic construction of p–n–p bipolar junction transistor (BJT)."}, {"key": "b", "text": "typical practical transistors"}, {"key": "c", "text": "the basic construction of an n-channel junction gate field effect transistor (JFET)."}, {"key": "d", "text": "the basic construction of an n–p–n bipolar junction transistor (BJT"}]}, {"num": 94, "text": "With If a small negative voltage ( -VGS ) is applied to the Gate of N-channel Junction Field Effect Transistor…", "options": [{"key": "a", "text": "the width of the channel decreases until no more current flows between the Drain and the Source and"}, {"key": "b", "text": "maximum saturation current ( IDS ) will flow through the channel from the Drain to the Source"}, {"key": "c", "text": "it increases the width of the depletion region which in turn reduces the conduction of the channel. ( IDS )"}]}, {"num": 95, "text": "With the increasing the negative voltage ( -VGS ) in the Gate of N-channel Junction Field Effect Transistor…", "options": [{"key": "a", "text": "maximum saturation current ( IDS ) will flow through the channel from the Drain to the Source"}, {"key": "b", "text": "the width of the channel decreases until no more current flows between the Drain and the Source and"}, {"key": "c", "text": "it increases the width of the depletion region which in turn reduces the conduction of the channel. ( IDS )"}]}, {"num": 96, "text": "Silicon controlled rectifiers (or thyristors) …", "options": [{"key": "a", "text": "require consistent forward characteristics with low forward voltage drop"}, {"key": "b", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "c", "text": "are three terminal devices which can be used for switching and a.c. power control."}, {"key": "d", "text": "are heavily doped silicon diodes that, exhibit an abrupt reverse breakdown at relatively low voltages"}]}, {"num": 97, "text": "The Power diodes are…", "options": [{"key": "a", "text": "used in applications such as battery charging and DC power supplies as well as AC rectifiers and"}, {"key": "b", "text": ". a high-speed solid-state device that can switch and control AC power in both directions of a sinusoidal"}, {"key": "c", "text": "primarily used as trigger devices in phase-triggering and variable power control applications."}, {"key": "d", "text": "used as a solid-state device for controlling AC motors, lamps and for phase control. This is a"}]}, {"num": 98, "text": "In common emitter mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "gate of transistor"}, {"key": "c", "text": "emitter of transistor"}, {"key": "d", "text": "collector of transistor"}, {"key": "e", "text": "source of transistor"}]}, {"num": 99, "text": "In common collector mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "collector of transistor"}, {"key": "b", "text": "gate of transistor"}, {"key": "c", "text": "base of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "emitter of transistor"}]}, {"num": 100, "text": "In common emitter mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "collector of transistor"}, {"key": "b", "text": "gate of transistor"}, {"key": "c", "text": "emitter of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "base of transistor"}]}, {"num": 101, "text": "What is typical voltage gain characteristics of BJT amplifiers in common emitter mode?", "options": [{"key": "a", "text": "Unity (1)"}, {"key": "b", "text": "Very high (8000)"}, {"key": "c", "text": "Medium/high (40)"}, {"key": "d", "text": "High (200)"}]}, {"num": 102, "text": "In common collector mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "source of transistor"}, {"key": "b", "text": "emitter of transistor"}, {"key": "c", "text": "gate of transistor"}, {"key": "d", "text": "base of transistor"}, {"key": "e", "text": "collector of transistor"}]}, {"num": 107, "text": "If we use JFET transistor in linear amplifier mode, which region o output characteristic below should be", "options": [{"key": "a", "text": "Saturation"}, {"key": "b", "text": "Ohmic"}, {"key": "c", "text": "Ohmic and Pinch-off"}, {"key": "d", "text": "Pinch-off"}, {"key": "e", "text": "Breakdown"}]}, {"num": 108, "text": "If we use JFET transistor in switch mode, which region o output characteristic below should be selected?", "options": [{"key": "a", "text": "Pinch-off"}, {"key": "b", "text": "Breakdown"}, {"key": "c", "text": "Saturation"}, {"key": "d", "text": "Ohmic and Pinch-off"}, {"key": "e", "text": "Ohmic"}]}, {"num": 109, "text": "If we use JFET transistor in amplifier or switch mode, which region o output characteristic below prohibited?", "options": [{"key": "a", "text": "Breakdown"}, {"key": "b", "text": "Ohmic"}, {"key": "c", "text": "Ohmic and Pinch-off"}, {"key": "d", "text": "Saturation"}, {"key": "e", "text": "Pinch-off"}]}, {"num": 114, "text": "In common source mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "collector of transistor"}, {"key": "c", "text": "gate of transistor"}, {"key": "d", "text": "emitter of transistor"}, {"key": "e", "text": "source of transistor"}]}, {"num": 115, "text": "In common drain mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "emitter of transistor"}, {"key": "b", "text": "base of transistor"}, {"key": "c", "text": "collector of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "gate of transistor"}]}, {"num": 116, "text": "In common gate mode of field effect transistor (FET) amplifier input signal comes in to the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "source of transistor"}, {"key": "c", "text": "collector of transistor"}, {"key": "d", "text": "emitter of transistor"}, {"key": "e", "text": "drain of transistor"}, {"key": "f", "text": "gate of transistor"}]}, {"num": 117, "text": "In common source mode of field effect transistor (FET) amplifier output signal applies on the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "collector of transistor"}, {"key": "c", "text": "drain of transistor"}, {"key": "d", "text": "gate of transistor"}, {"key": "e", "text": "emitter of transistor"}, {"key": "f", "text": "source of transistor"}]}, {"num": 118, "text": "What is typical voltage gain characteristics of Field effect transistor amplifiers in common source mode?", "options": [{"key": "a", "text": "Unity (1)"}, {"key": "b", "text": "High (200)"}, {"key": "c", "text": "Very high (8000)"}, {"key": "d", "text": "Medium/high (40)"}]}, {"num": 119, "text": "In common gate mode of field effect transistor (FET) amplifier output signal applies on the…", "options": [{"key": "a", "text": "gate of transistor"}, {"key": "b", "text": "base of transistor"}, {"key": "c", "text": "drain of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "collector of transistor"}, {"key": "f", "text": "emitter of transistor"}]}, {"num": 120, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common drain"}, {"key": "b", "text": "Common base"}, {"key": "c", "text": "Common emitter"}, {"key": "d", "text": "Common collector"}, {"key": "e", "text": "Common source"}, {"key": "f", "text": "Common gate"}]}, {"num": 121, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common gate"}, {"key": "b", "text": "Common base"}, {"key": "c", "text": "Common emitter"}, {"key": "d", "text": "Common source"}, {"key": "e", "text": "Common collector"}, {"key": "f", "text": "Common drain"}]}, {"num": 122, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common gate"}, {"key": "b", "text": "Common source"}, {"key": "c", "text": "Common emitter"}, {"key": "d", "text": "Common drain"}, {"key": "e", "text": "Common collector"}, {"key": "f", "text": "Common base"}]}, {"num": 123, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common emitter"}, {"key": "b", "text": "Common gate"}, {"key": "c", "text": "Common source"}, {"key": "d", "text": "Common base"}, {"key": "e", "text": "Common collector"}, {"key": "f", "text": "Common drain"}]}, {"num": 124, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common source"}, {"key": "b", "text": "Common gate"}, {"key": "c", "text": "Common drain"}, {"key": "d", "text": "Common base"}, {"key": "e", "text": "Common emitter"}, {"key": "f", "text": "Common collector"}]}, {"num": 125, "text": "What the basic circuit configurations of transistor amplifiers presented in Figure?", "options": [{"key": "a", "text": "Common drain"}, {"key": "b", "text": "Common source"}, {"key": "c", "text": "Common gate"}, {"key": "d", "text": "Common base"}, {"key": "e", "text": "Common collector"}, {"key": "f", "text": "Common emitter"}]}, {"num": 126, "text": "Which of the following statements is true? Operational amplifiers have a …", "options": [{"key": "a", "text": "high open-loop voltage gain at low frequency, a low input impedence and low output impedance"}, {"key": "b", "text": "low open-loop voltage gain at low frequency, a high input impedance and low output impedance"}, {"key": "c", "text": "high open-loop voltage gain at low frequency, a high input impedance and low output impedance"}]}, {"num": 129, "text": "For the op amp shown in Figure, the output voltage, VO, is:", "options": [{"key": "a", "text": "+ 5 V"}, {"key": "b", "text": "- 1.2 V"}, {"key": "c", "text": "+ 2 V"}, {"key": "d", "text": "- 5 V"}]}, {"num": 130, "text": "In the differential amplifier shown in Figure 4, the output voltage, VO, is:", "options": [{"key": "a", "text": "1.92 V"}, {"key": "b", "text": "+ 1.28 V"}, {"key": "c", "text": "+ 5 V"}, {"key": "d", "text": "- 1.28 V"}]}, {"num": 131, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp summing amplifier"}, {"key": "b", "text": "op amp non-inverting amplifier"}, {"key": "c", "text": "op amp inverting amplifier"}, {"key": "d", "text": "op amp voltage-follower"}]}, {"num": 132, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp summing amplifier"}, {"key": "b", "text": "op amp voltage-follower"}, {"key": "c", "text": "op amp non-inverting amplifier"}, {"key": "d", "text": "op amp inverting amplifier"}]}, {"num": 133, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp non-inverting amplifier"}, {"key": "b", "text": "op amp voltage-follower"}, {"key": "c", "text": "op amp summing amplifier"}, {"key": "d", "text": "op amp inverting amplifier"}]}, {"num": 134, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp summing amplifier"}, {"key": "b", "text": "op amp voltage-follower"}, {"key": "c", "text": "op amp inverting amplifier"}, {"key": "d", "text": "op amp non-inverting amplifier"}]}, {"num": 135, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp digital to analogue (D/A) convertor"}, {"key": "b", "text": "op amp analogue to digital (A/D) convertor"}, {"key": "c", "text": "op amp voltage comparator"}, {"key": "d", "text": "op amp differential amplifier"}]}, {"num": 136, "text": "Which basic circuit of operation amplifier is shown in Figure?", "options": [{"key": "a", "text": "op amp voltage comparator"}, {"key": "b", "text": "op amp differential amplifier"}, {"key": "c", "text": "op amp analogue to digital (A/D) convertor"}, {"key": "d", "text": "op amp digital to analogue (D/A) convertor"}]}, {"num": 137, "text": "For the Class A amplifier operation…", "options": [{"key": "a", "text": "one transistor is used; transistor’s quiescent point (Q-point) is located near to the centre of the output"}, {"key": "b", "text": "two complimentary switching transistors are used with a fixed biasing voltage allows each transistor to"}, {"key": "c", "text": "one transistor is used; it is heavily biased so that the output current is zero for more than one half of an"}, {"key": "d", "text": "two complimentary switching transistors are used with the quiescent point (Q-point) (that is its biasing"}]}, {"num": 138, "text": "With no external voltage is applied to the Gate ( VGs = 0 ) of N-channel Junction Field Effect Transistor…", "options": [{"key": "a", "text": "it increases the width of the depletion region which in turn reduces the conduction of the channel. ( IDS )"}, {"key": "b", "text": "the width of the channel decreases until no more current flows between the Drain and the Source and"}, {"key": "c", "text": "maximum saturation current ( IDS ) will flow through the channel from the Drain to the Source"}]}, {"num": 139, "text": "For the Class B amplifier operation…", "options": [{"key": "a", "text": "two complimentary switching transistors are used with the quiescent point (Q-point) (that is its biasing"}, {"key": "b", "text": "one transistor is used; it is heavily biased so that the output current is zero for more than one half of an"}, {"key": "c", "text": "two complimentary switching transistors are used with a fixed biasing voltage allows each transistor to"}, {"key": "d", "text": "one transistor is used; transistor’s quiescent point (Q-point) is located near to the centre of the output"}]}, {"num": 140, "text": "For the Class AB amplifier operation…", "options": [{"key": "a", "text": "two complimentary switching transistors are used with a fixed biasing voltage allows each transistor to"}, {"key": "b", "text": "one transistor is used; it is heavily biased so that the output current is zero for more than one half of an"}, {"key": "c", "text": "one transistor is used; transistor’s quiescent point (Q-point) is located near to the centre of the output"}, {"key": "d", "text": "two complimentary switching transistors are used with the quiescent point (Q-point) (that is its biasing"}]}, {"num": 141, "text": "For the Class C amplifier operation…", "options": [{"key": "a", "text": "one transistor is used; transistor’s quiescent point (Q-point) is located near to the centre of the output"}, {"key": "b", "text": "two complimentary switching transistors are used with a fixed biasing voltage allows each transistor to"}, {"key": "c", "text": "one transistor is used; it is heavily biased so that the output current is zero for more than one half of an"}, {"key": "d", "text": "two complimentary switching transistors are used with the quiescent point (Q-point) (that is its biasing"}]}, {"num": 142, "text": "Efficiency of class A amplifier is …", "options": [{"key": "a", "text": "~ 25%"}, {"key": "b", "text": "100%"}, {"key": "c", "text": "~ 50 %"}, {"key": "d", "text": "~ (25-50)%"}, {"key": "e", "text": "more than 75%"}]}, {"num": 143, "text": "Efficiency of class B amplifier is …", "options": [{"key": "a", "text": "more than 75%"}, {"key": "b", "text": "~ 25%"}, {"key": "c", "text": "~ (25-50)%"}, {"key": "d", "text": "~ 50 %"}]}, {"num": 144, "text": "Efficiency of class AB amplifier is …", "options": [{"key": "a", "text": "~ (25-50)%"}, {"key": "b", "text": "~ 25%"}, {"key": "c", "text": "~ 50 %"}, {"key": "d", "text": "more than 75%"}]}, {"num": 145, "text": "Efficiency of class C amplifier is …", "options": [{"key": "a", "text": "~ 50 %"}, {"key": "b", "text": "more than 75%"}, {"key": "c", "text": "~ 25%"}, {"key": "d", "text": "~ (25-50)%"}]}, {"num": 146, "text": "Conduction angle of Class A amplifier is …", "options": [{"key": "a", "text": "1800"}, {"key": "b", "text": "less than 1800"}, {"key": "c", "text": "3600"}, {"key": "d", "text": "between 1800 - 3600"}]}, {"num": 147, "text": "Conduction angle of Class B amplifier is …", "options": [{"key": "a", "text": "1800"}, {"key": "b", "text": "less than 1800"}, {"key": "c", "text": "3600"}, {"key": "d", "text": "between 1800 - 3600"}]}, {"num": 148, "text": "Conduction angle of Class AB amplifier is …", "options": [{"key": "a", "text": "1800"}, {"key": "b", "text": "less than 1800"}, {"key": "c", "text": "between 1800 - 3600"}, {"key": "d", "text": "3600"}]}, {"num": 149, "text": "Conduction angle of Class C amplifier is …", "options": [{"key": "a", "text": "1800"}, {"key": "b", "text": "3600"}, {"key": "c", "text": "between 1800 - 3600"}, {"key": "d", "text": "less than 1800"}]}, {"num": 152, "text": "Figure represents …", "options": [{"key": "a", "text": "Class AB Amplifier"}, {"key": "b", "text": "Class A Amplifier"}, {"key": "c", "text": "Class B Amplifier"}, {"key": "d", "text": "Class C Amplifier"}]}, {"num": 156, "text": "The Logic AND Gate …", "options": [{"key": "a", "text": "output is logic level 1 only when all of its inputs are HIGH"}, {"key": "b", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "c", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "d", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}, {"key": "e", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "f", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "g", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}]}, {"num": 157, "text": "The Logic OR Gate …", "options": [{"key": "a", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "b", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "c", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}, {"key": "d", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "e", "text": "output is logic level 1 only when all of its inputs are HIGH"}, {"key": "f", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "g", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}]}, {"num": 158, "text": "The logic NOT gate …", "options": [{"key": "a", "text": "output is logic level 1 only when all of its inputs are HIGH"}, {"key": "b", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "c", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}, {"key": "d", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "e", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "f", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "g", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}]}, {"num": 159, "text": "The logic NAND gate …", "options": [{"key": "a", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "b", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 1"}, {"key": "c", "text": "output is logic level 1 only when all of its inputs are HIGH"}, {"key": "d", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "e", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "f", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}, {"key": "g", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}]}, {"num": 160, "text": "The logic NOR gate …", "options": [{"key": "a", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "b", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "c", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "d", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}, {"key": "e", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "f", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}, {"key": "g", "text": "output is logic level 1 only when all of its inputs are HIGH"}]}, {"num": 161, "text": "The logic XOR gate …", "options": [{"key": "a", "text": "output is logic level 1 only when all of its inputs are HIGH"}, {"key": "b", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}, {"key": "c", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "d", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "e", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "f", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "g", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}]}, {"num": 162, "text": "The logic XNOR gate …", "options": [{"key": "a", "text": "output is at logic “1” ONLY when there are an EVEN number of 1’s on the inputs to the gate"}, {"key": "b", "text": "performs a complement, meaning it converts a 1 to 0 and 0 to 1."}, {"key": "c", "text": "output is at logic 0 when & only when all its inputs are at logic 1. Otherwise the output is at logic 0"}, {"key": "d", "text": "output is at logic 1 when and only one of its inputs is at logic 1. Otherwise the output is at logic 0"}, {"key": "e", "text": "output is at logic 0 when one or more of its inputs are at logic 1. If all of its inputs are at logic 0, the"}, {"key": "f", "text": "output is logic level 1 only when one or more of its inputs are HIGH."}, {"key": "g", "text": "output is logic level 1 only when all of its inputs are HIGH"}]}, {"num": 178, "text": "Figure show circuit diagram of the …", "options": [{"key": "a", "text": "Astable Multivibrator"}, {"key": "b", "text": "Bistable Multivibrator"}, {"key": "c", "text": "Monostable Multivibrator"}, {"key": "d", "text": "Sequential Switching Bistable Multivibrator"}]}, {"num": 195, "text": "Figure show circuit diagram of the …", "options": [{"key": "a", "text": "Bistable Multivibrator"}, {"key": "b", "text": "Sequential Switching Bistable Multivibrator"}, {"key": "c", "text": "Astable Multivibrator"}, {"key": "d", "text": "Monostable Multivibrator"}]}, {"num": 202, "text": "Which statement is true for Astable Multivibrator? When the transistor TR1 switches “ON” …", "options": [{"key": "a", "text": "TR2 turning to quiescent point"}, {"key": "b", "text": "TR2 remain unchanged"}, {"key": "c", "text": "TR2 turning to “ON” (Saturation)"}, {"key": "d", "text": "TR2 turning to hard “OFF” (Cut off)"}]}, {"num": 203, "text": "Which statement is true for Astable Multivibrator? When the transistor TR2 switches “OFF” …", "options": [{"key": "a", "text": "TR1 turning to hard “OFF” (Cut off)"}, {"key": "b", "text": "TR1 remain unchanged"}, {"key": "c", "text": "TR1 turning to quiescent point"}, {"key": "d", "text": "TR1 turning to “ON” (Saturation)"}]}, {"num": 204, "text": "Which statement is true? Astable Multivibrator has…", "options": [{"key": "a", "text": "Two unstable states"}, {"key": "b", "text": "One stable state"}, {"key": "c", "text": "One of two stable states"}, {"key": "d", "text": "Two stable states"}, {"key": "e", "text": "One unstable state"}]}, {"num": 205, "text": "Which statement is true? Monostable Multivibrator has…", "options": [{"key": "a", "text": "Two stable states"}, {"key": "b", "text": "One unstable state"}, {"key": "c", "text": "Two unstable states"}, {"key": "d", "text": "One of two stable states"}, {"key": "e", "text": "One stable state"}]}, {"num": 206, "text": "Which statement is true? Bistable Multivibrator has…", "options": [{"key": "a", "text": "Two stable states"}, {"key": "b", "text": "One stable state"}, {"key": "c", "text": "One of two stable states"}, {"key": "d", "text": "Two unstable states"}, {"key": "e", "text": "One unstable state"}]}, {"num": 207, "text": "Which statement is false? Bistable Multivibrator has…", "options": [{"key": "a", "text": "One of two stable states"}, {"key": "b", "text": "Two stable states"}]}, {"num": 208, "text": "Astable Symmetric Multivibrators Periodic Time is…", "options": [{"key": "a", "text": "T = 0.69C1R3"}, {"key": "b", "text": "T=0.69C2R2"}, {"key": "c", "text": "1/1.38RC"}, {"key": "d", "text": "T = 1.38 RC (C1 = C2 and R2 = R3)"}]}, {"num": 209, "text": "Astable Asymmetric Multivibrators Periodic Time is…", "options": [{"key": "a", "text": "T = 1/1.38RC"}, {"key": "b", "text": "T = 0.69C1R3 + 0.69C2R2"}, {"key": "c", "text": "T = 0.69C1R3"}, {"key": "d", "text": "T=0.69C2R2"}]}, {"num": 210, "text": "Astable Symmetric Multivibrators Frequency of Oscillation is…", "options": [{"key": "a", "text": "0.69C1R3 + 0.69C2R2"}, {"key": "b", "text": "1/1.38RC"}, {"key": "c", "text": "T = 0.69C1R3"}, {"key": "d", "text": "T=0.69C2R2"}]}, {"num": 211, "text": "What statement is true? Bistable Multivibrator circuit …", "options": [{"key": "a", "text": "once triggered the do not changes state and remains in this previous state for an amount of time"}, {"key": "b", "text": "has only ONE stable state making it a “one-shot” pulse generator."}, {"key": "c", "text": "once triggered the changes state and remains in this second state for an amount of time determined by"}, {"key": "d", "text": "once triggered the changes state and remains in this second state for an amount of time determined by"}, {"key": "e", "text": "is stable in both states, either with one transistor “OFF” and the other “ON” or with the first transistor"}]}, {"num": 212, "text": "What statement is true? Astable Multivibrator circuit …", "options": [{"key": "a", "text": "has only ONE stable state making it a “one-shot” pulse generator."}, {"key": "b", "text": "once triggered the changes state and remains in this second state for an amount of time determined by"}, {"key": "c", "text": "is unstable in both states, either with one transistor “OFF” and the other “ON” or with the first transistor"}, {"key": "d", "text": "once triggered the changes state and remains in this second state for an amount of time determined by"}, {"key": "e", "text": "is stable in both states, either with one transistor “OFF” and the other “ON” or with the first transistor"}]}, {"num": 213, "text": "Which statement is false?", "options": [{"key": "a", "text": "An oscillator has a small signal feedback amplifier with an open-loop gain equal too or slightly greater"}, {"key": "b", "text": "An Oscillator is basically an Amplifier with “Positive Feedback”, or regenerative feedback (in-phase)"}, {"key": "c", "text": "An Oscillator is basically an Amplifier with “Negative Feedback”, or regenerative feedback (in-reverse"}]}, {"num": 214, "text": "Which statement is true?", "options": [{"key": "a", "text": "Oscillations start when negative feedback Aβ >1 and then returns to unity ( Aβ =1 ) once oscillations are"}, {"key": "b", "text": "Oscillations start when positive feedback Aβ >1 and then returns to unity ( Aβ =1 ) once oscillations are"}, {"key": "c", "text": "Oscillations start when positive feedback Aβ <1 and then returns to unity ( Aβ =1 ) once oscillations are"}, {"key": "d", "text": "Oscillations start when negatve feedback Aβ <1 and then returns to unity ( Aβ =1 ) once oscillations are"}]}, {"num": 240, "text": "Figure represents …", "options": [{"key": "a", "text": "class AB Amplifier Voltage Biasing"}, {"key": "b", "text": "Driver Stage and class AB Amplifier"}, {"key": "c", "text": "class AB Amplifier Resistor Biasing"}, {"key": "a", "text": "silicon"}, {"key": "b", "text": "indium arsenide"}]}, {"num": 242, "text": "In normal operation, the junctions of an n-p-n transistor are:", "options": [{"key": "a", "text": "both reverse biased"}, {"key": "b", "text": "base-collector forward biased and base- emitter reverse biased"}, {"key": "c", "text": "base-emitter forward biased and base collector reverse biased"}, {"key": "d", "text": "both forward biased"}]}, {"num": 243, "text": "The current flow across the base-emitter junction of a p-n-p transistor:", "options": [{"key": "a", "text": "mainly electrons"}, {"key": "b", "text": "equal numbers of holes and electrons"}, {"key": "c", "text": "mainly holes"}, {"key": "d", "text": "the leakage current"}]}, {"num": 244, "text": "The current flow across the base-emitter junction of an n-p-n transistor consists of", "options": [{"key": "a", "text": "equal numbers of holes and electrons"}, {"key": "b", "text": "mainly holes"}, {"key": "c", "text": "the leakage current"}, {"key": "d", "text": "mainly electrons"}]}, {"num": 245, "text": "The base region of a p-n-p transistor is:", "options": [{"key": "a", "text": "very thin and lightly doped with electrons"}, {"key": "b", "text": "very thin and heavily doped with holes"}, {"key": "c", "text": "very thin and heavily doped with electrons"}, {"key": "d", "text": "very thin and lightly doped with holes"}]}, {"num": 246, "text": "The voltage drop across the base-emitter junction of a p-n-p silicon transistor in normal operation is about:", "options": [{"key": "a", "text": "4.4V"}, {"key": "b", "text": "zero"}, {"key": "c", "text": "600 mV"}, {"key": "d", "text": "200 mV"}]}, {"num": 247, "text": "Schottky diodes …", "options": [{"key": "a", "text": "has the variation of capacitance of the depletion region from about 50 pF to 10 pF as the reverse"}, {"key": "b", "text": "are using in power supplies, need to be able to cope with high values of reverse voltage and large"}, {"key": "c", "text": "operate with high efficiency in switched-mode power supplies at frequencies of up to 1MHz. Also"}, {"key": "d", "text": "are using as general purpose indicators and lighting lamps"}]}, {"num": 248, "text": "What is definition of the RMS value of symmetrical alternating voltage waveform?", "options": [{"key": "a", "text": "is also known as the effective value and is defined in terms of the equivalent heating effect of direct"}, {"key": "b", "text": "Measured from maximum (positive) to minimum (negative) values of alternating waveform"}, {"key": "c", "text": "Attained by an alternating waveform during one cycle."}, {"key": "d", "text": "is the average of all the instantaneous values of an alternating voltage over one complete cycle and"}]}, {"num": 249, "text": "What is definition of the peak-to peek value of symmetrical alternating voltage waveform?", "options": [{"key": "a", "text": "Attained by an alternating waveform during one cycle."}, {"key": "b", "text": "is the average of all the instantaneous values of an alternating voltage over one complete cycle and"}, {"key": "c", "text": "Measured from maximum (positive) to minimum (negative) values of alternating waveform"}, {"key": "d", "text": "is also known as the effective value and is defined in terms of the equivalent heating effect of direct"}]}, {"num": 250, "text": "Which statement is false? When a germanium p-n junction diode is forward biased…", "options": [{"key": "a", "text": "the curve representing the current flow is exponential"}, {"key": "b", "text": "the positive terminal of the battery is connected to the p-type material"}, {"key": "c", "text": "current starts to flow in an appreciable amount when the applied voltage is about 600 mV"}]}, {"num": 251, "text": "Which statement is true? Free electrons in a p-type material…", "options": [{"key": "a", "text": "are minority carriers"}, {"key": "b", "text": "are majority carriers"}, {"key": "c", "text": "take no part in conduction"}, {"key": "d", "text": "exist in the same numbers as holes"}]}, {"num": 253, "text": "What is definition of the Average value of symmetrical alternating voltage waveform?", "options": [{"key": "a", "text": "Attained by an alternating waveform during one cycle."}, {"key": "b", "text": "is also known as the effective value and is defined in terms of the equivalent heating effect of direct"}, {"key": "c", "text": "is the average of all the instantaneous values of an alternating voltage over one complete cycle and"}, {"key": "d", "text": "Measured from maximum (positive) to minimum (negative) values of alternating waveform"}]}, {"num": 260, "text": "If, an impurity is introduced that has three electrons in its valence shell to the pure silicon valence shell…", "options": [{"key": "a", "text": "free electrons become available for use as charge carriers and they can be made to move through the"}, {"key": "b", "text": "the absence of the fourth electron needed for proper covalent bonding will produce a number of spaces"}, {"key": "c", "text": "B: the electrons are rigidly bonded together and the material has the properties of an insulator"}]}, {"num": 262, "text": "The “Minority Carriers” in N-type semiconductor material are…", "options": [{"key": "a", "text": "Holes"}, {"key": "b", "text": "Free electrons"}, {"key": "c", "text": "Trivalent impurity atoms"}, {"key": "d", "text": "Pentavalent impurity atoms"}]}, {"num": 264, "text": "p–n junction is…", "options": [{"key": "a", "text": "the potential difference across the p-n junction"}, {"key": "b", "text": "the donated electrons in the n-type material and are the acceptor holes in the p-type material"}, {"key": "c", "text": "the area in the region of the junction, which becomes depleted of holes and electrons due to electronhole recombination"}, {"key": "d", "text": "a piece of semiconductor material in which part of the material is p-type and part are n-type"}]}, {"num": 272, "text": "Which statement is false?", "options": [{"key": "a", "text": "The resistance of a semiconductor decreases with increase of temperature"}, {"key": "b", "text": "The resistivity of a good conductor is about 10⁷ to 10⁸ ohm metres"}, {"key": "c", "text": "The resistivity of a conductor increases with increase of temperature"}, {"key": "d", "text": "The resistance of an insulator remains approximately constant with increase of temperature"}]}, {"num": 275, "text": "What is typical voltage gain characteristics of BJT amplifiers in common collector mode?", "options": [{"key": "a", "text": "Medium/high (40)"}, {"key": "b", "text": "Unity (1)"}, {"key": "c", "text": "Very high (8000)"}, {"key": "d", "text": "High (200)"}]}, {"num": 276, "text": "What is typical voltage gain characteristics of BJT amplifiers in common base mode?", "options": [{"key": "a", "text": "Very high (8000)"}, {"key": "b", "text": "Medium/high (40)"}, {"key": "c", "text": "Unity (1)"}, {"key": "d", "text": "High (200)"}]}, {"num": 278, "text": "What is typical voltage gain characteristics of Field effect transistor amplifiers in common drain mode?", "options": [{"key": "a", "text": "Unity (1)"}, {"key": "b", "text": "Medium/high (40)"}, {"key": "c", "text": "High (200)"}, {"key": "d", "text": "Very high (8000)"}]}, {"num": 279, "text": "What is typical voltage gain characteristics of Field effect transistor amplifiers in common gate mode?", "options": [{"key": "a", "text": "High (250)"}, {"key": "b", "text": "Unity (1)"}, {"key": "c", "text": "Medium/high (40)"}, {"key": "d", "text": "Very high (8000)"}]}, {"num": 280, "text": "In common base mode of BJT amplifier input signal comes in to the…", "options": [{"key": "a", "text": "base of transistor"}, {"key": "b", "text": "emitter of transistor"}, {"key": "c", "text": "collector of transistor"}, {"key": "d", "text": "source of transistor"}, {"key": "e", "text": "gate of transistor"}]}, {"num": 281, "text": "In common base mode of BJT amplifier output signal applies on the…", "options": [{"key": "a", "text": "gate of transistor"}, {"key": "b", "text": "emitter of transistor"}, {"key": "c", "text": "source of transistor"}, {"key": "d", "text": "base of transistor"}, {"key": "e", "text": "collector of transistor"}]}, {"num": 283, "text": "What is typical power gain characteristics of BJT amplifiers in Common emitter mode?", "options": [{"key": "a", "text": "High (200)"}, {"key": "b", "text": "Very high (8000)"}, {"key": "c", "text": "Medium/high (40)"}, {"key": "d", "text": "Unity (1)"}]}, {"num": 289, "text": "Which statement is true? Example of p-type impurity is… (Multiple answer)", "options": [{"key": "a", "text": "antimony"}, {"key": "b", "text": "indium arsenide"}, {"key": "c", "text": "aluminium"}, {"key": "d", "text": "boron"}, {"key": "e", "text": "phosphorus"}, {"key": "f", "text": "arsenic"}, {"key": "g", "text": "Indium"}]}, {"num": 290, "text": "The “Majority Carriers” in P-type semiconductor material are…", "options": [{"key": "a", "text": "Holes"}, {"key": "b", "text": "Free electrons"}, {"key": "c", "text": "Trivalent impurity atoms"}, {"key": "d", "text": "Pentavalent impurity atoms"}]}, {"num": 291, "text": "When an unbiased p-n junction is formed…", "options": [{"key": "a", "text": "exist in the same numbers as holes"}, {"key": "b", "text": "the p-side is positive with respect to the n-side"}, {"key": "c", "text": "a contact potential exists"}, {"key": "d", "text": "electrons diffuse from the p-type material to the n-type material"}]}];
 
-        // Youth Functions
-        window.showYouthForm = function(type) {
-            const loginBtn = document.querySelectorAll('#youthLogin .toggle-btn')[0];
-            const registerBtn = document.querySelectorAll('#youthLogin .toggle-btn')[1];
-            
-            if (type === 'login') {
-                loginBtn.classList.add('active');
-                registerBtn.classList.remove('active');
-                document.getElementById('youthRegisterForm').classList.add('hidden');
-                document.getElementById('youthLoginForm').classList.remove('hidden');
-            } else {
-                registerBtn.classList.add('active');
-                loginBtn.classList.remove('active');
-                document.getElementById('youthLoginForm').classList.add('hidden');
-                document.getElementById('youthRegisterForm').classList.remove('hidden');
-            }
-        };
+let currentQuestions = [];
+let userAnswers = {}; // qIndex -> Set of keys (for multi) or single key
 
-        window.registerYouth = function() {
-            const name = document.getElementById('youthName').value;
-            const surname = document.getElementById('youthSurname').value;
-            const birthdate = document.getElementById('youthBirthdate').value;
-            const district = document.getElementById('youthDistrict').value;
-            const city = document.getElementById('youthCity').value;
-            const password = document.getElementById('youthPassword').value;
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 
-            if (!name || !surname || !birthdate || !district || !city || !password) {
-                showMessage('youthMessage', 'Bütün xanaları doldurun', 'error');
-                return;
-            }
+function isMultiple(q) {
+  const t = q.text.toLowerCase();
+  return t.includes('multiple answer') || t.includes('multiple answers');
+}
 
-            const youthData = {
-                name, surname, birthdate, district, city, password,
-                fullName: name + ' ' + surname,
-                registeredAt: new Date().toISOString()
-            };
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  container.innerHTML = '';
+  userAnswers = {};
+  
+  currentQuestions.forEach((q, idx) => {
+    userAnswers[idx] = new Set();
+    const multi = isMultiple(q);
+    
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'card-' + idx;
+    
+    const optionsHtml = q.options.map(o => `
+      <button type="button" class="option-btn" data-qidx="${idx}" data-key="${o.key}" onclick="toggleOption(this, ${multi})">
+        <span class="option-key">${o.key}</span>
+        <span>${escHtml(o.text)}</span>
+        ${multi ? '' : ''}
+      </button>
+    `).join('');
 
-            DB.push('youths', youthData);
-            showMessage('youthMessage', 'Qeydiyyat uğurla tamamlandı! İndi daxil ola bilərsiniz.', 'success');
-            setTimeout(() => showYouthForm('login'), 2000);
-        };
+    card.innerHTML = `
+      <div class="question-header">
+        <span class="q-num">S${idx+1}</span>
+        <span class="q-text">${escHtml(q.text)}${multi ? ' <span style="font-size:0.75rem;color:var(--accent2);font-weight:400">(çoxlu cavab)</span>' : ''}</span>
+      </div>
+      <div class="options-list">${optionsHtml}</div>
+      <div class="feedback-area" id="feedback-${idx}"></div>
+    `;
+    
+    container.appendChild(card);
+  });
+  
+  updateStats();
+}
 
-        window.loginYouth = function() {
-            const fullName = document.getElementById('youthLoginName').value;
-            const password = document.getElementById('youthLoginPassword').value;
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
 
-            if (!fullName || !password) {
-                showMessage('youthMessage', 'Bütün xanaları doldurun', 'error');
-                return;
-            }
+function toggleOption(btn, multi) {
+  const idx = parseInt(btn.dataset.qidx);
+  const key = btn.dataset.key;
+  const card = document.getElementById('card-' + idx);
+  const btns = card.querySelectorAll('.option-btn');
+  
+  if (!multi) {
+    // Single select
+    btns.forEach(b => b.classList.remove('selected'));
+    userAnswers[idx] = new Set([key]);
+    btn.classList.add('selected');
+  } else {
+    // Multi select toggle
+    if (userAnswers[idx].has(key)) {
+      userAnswers[idx].delete(key);
+      btn.classList.remove('selected');
+    } else {
+      userAnswers[idx].add(key);
+      btn.classList.add('selected');
+    }
+  }
+  
+  updateStats();
+}
 
-            const youths = DB.get('youths') || {};
-            let found = false;
+function updateStats() {
+  const answered = Object.values(userAnswers).filter(s => s.size > 0).length;
+  document.getElementById('stat-answered').textContent = answered;
+  const pct = Math.round(answered / currentQuestions.length * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
 
-            for (let key in youths) {
-                if (youths[key].fullName === fullName && youths[key].password === password) {
-                    window.currentYouth = { id: key, ...youths[key] };
-                    found = true;
-                    document.getElementById('youthRegisterForm').classList.add('hidden');
-                    document.getElementById('youthLoginForm').classList.add('hidden');
-                    document.getElementById('youthDashboard').classList.remove('hidden');
-                    showMessage('youthMessage', 'Xoş gəldiniz, ' + youths[key].name + '!', 'success');
-                    loadMySkills();
-                    break;
-                }
-            }
-
-            if (!found) {
-                showMessage('youthMessage', 'Yanlış məlumat', 'error');
-            }
-        };
-
-        window.logoutYouth = function() {
-            window.currentYouth = null;
-            document.getElementById('youthDashboard').classList.add('hidden');
-            document.getElementById('youthLoginForm').classList.remove('hidden');
-            document.getElementById('youthMessage').innerHTML = '';
-        };
-
-        window.addSkill = function() {
-            if (!window.currentYouth) {
-                alert('Zəhmət olmasa əvvəlcə daxil olun');
-                return;
-            }
-
-            const skillType = document.getElementById('skillType').value;
-            const description = document.getElementById('skillDescription').value;
-
-            if (!description) {
-                alert('Təsvir daxil edin');
-                return;
-            }
-
-            const skillData = {
-                youthId: window.currentYouth.id,
-                youthName: window.currentYouth.fullName,
-                skillType,
-                description,
-                createdAt: new Date().toISOString()
-            };
-
-            DB.push('skills', skillData);
-            alert('Bacarıq əlavə edildi!');
-            document.getElementById('skillDescription').value = '';
-            loadMySkills();
-        };
-
-        function loadMySkills() {
-            const skills = DB.get('skills') || {};
-            const container = document.getElementById('mySkills');
-            container.innerHTML = '';
-
-            let hasSkills = false;
-            for (let key in skills) {
-                if (skills[key].youthId === window.currentYouth.id) {
-                    hasSkills = true;
-                    container.innerHTML += `
-                        <div class="skill-item">
-                            <div class="skill-image">🎨</div>
-                            <div class="skill-info">
-                                <div class="skill-name">${skills[key].skillType}</div>
-                                <div class="skill-type">${skills[key].description}</div>
-                            </div>
-                        </div>
-                    `;
-                }
-            }
-
-            if (!hasSkills) {
-                container.innerHTML = '<p class="text-light">Hələ bacarıq əlavə etməmisiniz</p>';
-            }
+async function submitQuiz() {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  
+  const overlay = document.getElementById('checking-overlay');
+  overlay.classList.add('show');
+  
+  let correct = 0, wrong = 0, skip = 0;
+  
+  for (let idx = 0; idx < currentQuestions.length; idx++) {
+    const q = currentQuestions[idx];
+    const selected = userAnswers[idx];
+    
+    document.getElementById('overlay-progress').textContent = 
+      `Sual ${idx+1} / ${currentQuestions.length}`;
+    
+    const feedbackEl = document.getElementById('feedback-' + idx);
+    feedbackEl.className = 'feedback-area loading show';
+    feedbackEl.innerHTML = `<span class="loading-dot">●</span><span class="loading-dot">●</span><span class="loading-dot">●</span> Yoxlanılır...`;
+    
+    const card = document.getElementById('card-' + idx);
+    const optBtns = card.querySelectorAll('.option-btn');
+    optBtns.forEach(b => b.disabled = true);
+    
+    if (selected.size === 0) {
+      skip++;
+      feedbackEl.className = 'feedback-area error show';
+      feedbackEl.innerHTML = '<div class="feedback-title">⚠ Cavabsız</div>Bu suala cavab verilmədi.';
+      continue;
+    }
+    
+    // Ask Claude for the correct answer
+    const selectedKeys = [...selected].join(', ');
+    const optionsList = q.options.map(o => `${o.key}. ${o.text}`).join('\n');
+    
+    try {
+      const result = await checkWithClaude(q.text, optionsList, selectedKeys, isMultiple(q));
+      
+      const correctKeys = new Set(result.correctKeys);
+      
+      // Mark options
+      optBtns.forEach(b => {
+        const k = b.dataset.key;
+        if (correctKeys.has(k) && selected.has(k)) {
+          b.classList.remove('selected');
+          b.classList.add('correct');
+        } else if (selected.has(k) && !correctKeys.has(k)) {
+          b.classList.remove('selected');
+          b.classList.add('wrong');
+        } else if (correctKeys.has(k) && !selected.has(k)) {
+          b.classList.add('missed');
         }
+      });
+      
+      // Determine if fully correct
+      const selectedArr = [...selected].sort();
+      const correctArr = [...correctKeys].sort();
+      const isFullyCorrect = selectedArr.length === correctArr.length && 
+        selectedArr.every((k,i) => k === correctArr[i]);
+      const isPartial = !isFullyCorrect && [...selected].some(k => correctKeys.has(k));
+      
+      if (isFullyCorrect) {
+        correct++;
+        feedbackEl.className = 'feedback-area success show';
+        feedbackEl.innerHTML = `<div class="feedback-title">✓ Doğru</div>${result.explanation}`;
+      } else if (isPartial) {
+        wrong++;
+        feedbackEl.className = 'feedback-area partial show';
+        const correctStr = [...correctKeys].join(', ');
+        feedbackEl.innerHTML = `<div class="feedback-title">≈ Qismən doğru — Tam cavab: ${correctStr}</div>${result.explanation}`;
+      } else {
+        wrong++;
+        feedbackEl.className = 'feedback-area error show';
+        const correctStr = [...correctKeys].join(', ');
+        feedbackEl.innerHTML = `<div class="feedback-title">✗ Yanlış — Doğru cavab: ${correctStr}</div>${result.explanation}`;
+      }
+      
+    } catch(e) {
+      skip++;
+      feedbackEl.className = 'feedback-area error show';
+      feedbackEl.innerHTML = '<div class="feedback-title">⚠ Xəta</div>Yoxlama zamanı xəta baş verdi.';
+    }
+    
+    // Small delay to avoid rate limiting
+    await new Promise(r => setTimeout(r, 300));
+  }
+  
+  overlay.classList.remove('show');
+  
+  // Show results
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong;
+  const pct = Math.round(correct / currentQuestions.length * 100);
+  document.getElementById('res-score').textContent = pct + '%';
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skip;
+  
+  const resultsCard = document.getElementById('results-card');
+  resultsCard.classList.add('show');
+  resultsCard.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
 
-        // Employer Functions
-        window.showEmployerForm = function(type) {
-            const loginBtn = document.querySelectorAll('#employerLogin .toggle-btn')[0];
-            const registerBtn = document.querySelectorAll('#employerLogin .toggle-btn')[1];
-            
-            if (type === 'login') {
-                loginBtn.classList.add('active');
-                registerBtn.classList.remove('active');
-                document.getElementById('employerRegisterForm').classList.add('hidden');
-                document.getElementById('employerLoginForm').classList.remove('hidden');
-            } else {
-                registerBtn.classList.add('active');
-                loginBtn.classList.remove('active');
-                document.getElementById('employerLoginForm').classList.add('hidden');
-                document.getElementById('employerRegisterForm').classList.remove('hidden');
-            }
-        };
+async function checkWithClaude(questionText, optionsList, selectedKeys, isMulti) {
+  const prompt = `You are an electronics/semiconductor expert. Given this exam question, determine the correct answer(s).
 
-        window.registerEmployer = function() {
-            const companyName = document.getElementById('companyName').value;
-            const contactPerson = document.getElementById('contactPerson').value;
-            const phone = document.getElementById('employerPhone').value;
-            const password = document.getElementById('employerPassword').value;
+Question: ${questionText}
 
-            if (!companyName || !contactPerson || !phone || !password) {
-                showMessage('employerMessage', 'Bütün xanaları doldurun', 'error');
-                return;
-            }
+Options:
+${optionsList}
 
-            const employerData = {
-                companyName, contactPerson, phone, password,
-                registeredAt: new Date().toISOString()
-            };
+Student selected: ${selectedKeys}
 
-            DB.push('employers', employerData);
-            showMessage('employerMessage', 'Qeydiyyat uğurla tamamlandı!', 'success');
-            setTimeout(() => showEmployerForm('login'), 2000);
-        };
+${isMulti ? 'This is a MULTIPLE ANSWER question - there may be more than one correct answer.' : 'This is a SINGLE ANSWER question.'}
 
-        window.loginEmployer = function() {
-            const phone = document.getElementById('employerLoginPhone').value;
-            const password = document.getElementById('employerLoginPassword').value;
+Respond ONLY with valid JSON in this exact format (no markdown, no extra text):
+{"correctKeys":["a"],"explanation":"Brief explanation in Azerbaijani (1-2 sentences)."}
 
-            const employers = DB.get('employers') || {};
-            let found = false;
+For correctKeys, use the option letter(s) that are correct (e.g. ["a"] or ["b","d"]).`;
 
-            for (let key in employers) {
-                if (employers[key].phone === phone && employers[key].password === password) {
-                    window.currentEmployer = { id: key, ...employers[key] };
-                    found = true;
-                    document.getElementById('employerRegisterForm').classList.add('hidden');
-                    document.getElementById('employerLoginForm').classList.add('hidden');
-                    document.getElementById('employerDashboard').classList.remove('hidden');
-                    showMessage('employerMessage', 'Xoş gəldiniz!', 'success');
-                    loadAllSkills();
-                    break;
-                }
-            }
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 300,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  
+  if (!response.ok) throw new Error('API error');
+  
+  const data = await response.json();
+  const text = data.content.map(c => c.text || '').join('').trim();
+  const clean = text.replace(/```json|```/g, '').trim();
+  return JSON.parse(clean);
+}
 
-            if (!found) {
-                showMessage('employerMessage', 'Yanlış məlumat', 'error');
-            }
-        };
+function startNewQuiz() {
+  // Reset
+  document.getElementById('results-card').classList.remove('show');
+  document.getElementById('stat-correct').textContent = '—';
+  document.getElementById('stat-wrong').textContent = '—';
+  document.getElementById('submit-btn').disabled = false;
+  
+  // Pick new 50 questions
+  currentQuestions = shuffle(ALL_QUESTIONS).slice(0, 50);
+  renderQuestions();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
 
-        window.logoutEmployer = function() {
-            window.currentEmployer = null;
-            document.getElementById('employerDashboard').classList.add('hidden');
-            document.getElementById('employerLoginForm').classList.remove('hidden');
-        };
-
-        window.addVacancy = function() {
-            if (!window.currentEmployer) {
-                alert('Zəhmət olmasa daxil olun');
-                return;
-            }
-
-            const title = document.getElementById('jobTitle').value;
-            const description = document.getElementById('jobDescription').value;
-            const district = document.getElementById('jobDistrict').value;
-            const city = document.getElementById('jobCity').value;
-            const type = document.getElementById('jobType').value;
-            const salary = document.getElementById('jobSalary').value;
-
-            if (!title || !description) {
-                alert('Ən azı vəzifə və təsvir daxil edin');
-                return;
-            }
-
-            const vacancyData = {
-                title, description, district, city, type, salary,
-                companyName: window.currentEmployer.companyName,
-                contactPhone: window.currentEmployer.phone,
-                postedAt: new Date().toISOString()
-            };
-
-            DB.push('vacancies', vacancyData);
-            alert('Vakansiya əlavə edildi!');
-            document.getElementById('jobTitle').value = '';
-            document.getElementById('jobDescription').value = '';
-            document.getElementById('jobSalary').value = '';
-            loadVacancies();
-        };
-
-        function loadAllSkills() {
-            const skills = DB.get('skills') || {};
-            const container = document.getElementById('allSkills');
-            container.innerHTML = '';
-
-            let hasSkills = false;
-            for (let key in skills) {
-                hasSkills = true;
-                container.innerHTML += `
-                    <div class="skill-item">
-                        <div class="skill-image">✨</div>
-                        <div class="skill-info">
-                            <div class="skill-name">${skills[key].skillType}</div>
-                            <div class="skill-type">${skills[key].youthName}</div>
-                            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-light);">
-                                ${skills[key].description}
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (!hasSkills) {
-                container.innerHTML = '<p class="text-light">Hələ bacarıq yoxdur</p>';
-            }
-        }
-
-        // Load Vacancies
-        function loadVacancies() {
-            const vacancies = DB.get('vacancies') || {};
-            const container = document.getElementById('vacancyList');
-            container.innerHTML = '';
-
-            let hasVacancies = false;
-            for (let key in vacancies) {
-                hasVacancies = true;
-                const v = vacancies[key];
-                container.innerHTML += `
-                    <div class="vacancy-card">
-                        <div class="vacancy-title">${v.title}</div>
-                        <div class="vacancy-info">
-                            <span class="vacancy-tag">📍 ${v.district || 'Qeyd olunmayıb'}, ${v.city || ''}</span>
-                            <span class="vacancy-tag">💼 ${v.type || 'Tam Ştat'}</span>
-                            ${v.salary ? `<span class="vacancy-tag">💰 ${v.salary} AZN</span>` : ''}
-                        </div>
-                        <p style="color: var(--text-light); margin: 1rem 0;">${v.description}</p>
-                        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
-                            <strong>${v.companyName}</strong><br>
-                            <span style="color: var(--text-light);">📞 ${v.contactPhone}</span>
-                        </div>
-                    </div>
-                `;
-            }
-
-            if (!hasVacancies) {
-                container.innerHTML = '<p class="text-light">Hələ vakansiya yoxdur</p>';
-            }
-        }
-
-        // Admin Functions
-        window.loginAdmin = function() {
-            const code = document.getElementById('adminCode').value;
-            
-            if (code === '2dk66') {
-                window.isAdmin = true;
-                document.querySelector('#adminLogin .card').classList.add('hidden');
-                document.getElementById('adminDashboard').classList.remove('hidden');
-                loadAdminData();
-            } else {
-                showMessage('adminMessage', 'Yanlış kod', 'error');
-            }
-        };
-
-        window.logoutAdmin = function() {
-            window.isAdmin = false;
-            document.getElementById('adminDashboard').classList.add('hidden');
-            document.querySelector('#adminLogin .card').classList.remove('hidden');
-            document.getElementById('adminCode').value = '';
-        };
-
-        function loadAdminData() {
-            // Load all vacancies
-            const vacancies = DB.get('vacancies') || {};
-            const container = document.getElementById('adminVacancies');
-            container.innerHTML = '';
-
-            let hasVacancies = false;
-            for (let key in vacancies) {
-                hasVacancies = true;
-                const v = vacancies[key];
-                container.innerHTML += `
-                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <strong>${v.title}</strong> - ${v.companyName}<br>
-                            <small>${v.district}, ${v.city}</small>
-                        </div>
-                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteVacancy('${key}')">
-                            🗑️ Sil
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasVacancies) {
-                container.innerHTML = '<p>Vakansiya yoxdur</p>';
-            }
-
-            // Load all youths
-            const youths = DB.get('youths') || {};
-            const youthContainer = document.getElementById('adminYouths');
-            youthContainer.innerHTML = '';
-
-            let hasYouths = false;
-            for (let key in youths) {
-                hasYouths = true;
-                const y = youths[key];
-                youthContainer.innerHTML += `
-                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <strong>${y.fullName}</strong><br>
-                            <small>${y.district}, ${y.city} | ${y.birthdate}</small>
-                        </div>
-                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteYouth('${key}')">
-                            🗑️ Sil
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasYouths) {
-                youthContainer.innerHTML = '<p>Gənc yoxdur</p>';
-            }
-
-            // Load all employers
-            const employers = DB.get('employers') || {};
-            const employerContainer = document.getElementById('adminEmployers');
-            employerContainer.innerHTML = '';
-
-            let hasEmployers = false;
-            for (let key in employers) {
-                hasEmployers = true;
-                const e = employers[key];
-                employerContainer.innerHTML += `
-                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <strong>${e.companyName}</strong><br>
-                            <small>${e.contactPerson} | ${e.phone}</small>
-                        </div>
-                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteEmployer('${key}')">
-                            🗑️ Sil
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasEmployers) {
-                employerContainer.innerHTML = '<p>İşəgötürən yoxdur</p>';
-            }
-
-            // Load all skills
-            const skills = DB.get('skills') || {};
-            const skillContainer = document.getElementById('adminSkills');
-            skillContainer.innerHTML = '';
-
-            let hasSkills = false;
-            for (let key in skills) {
-                hasSkills = true;
-                const s = skills[key];
-                skillContainer.innerHTML += `
-                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <strong>${s.skillType}</strong> - ${s.youthName}<br>
-                            <small>${s.description}</small>
-                        </div>
-                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteSkill('${key}')">
-                            🗑️ Sil
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasSkills) {
-                skillContainer.innerHTML = '<p>Bacarıq yoxdur</p>';
-            }
-
-            // Load all trainings
-            const trainings = DB.get('trainings') || {};
-            const trainingContainer = document.getElementById('adminTrainings');
-            trainingContainer.innerHTML = '';
-
-            let hasTrainings = false;
-            for (let key in trainings) {
-                hasTrainings = true;
-                const t = trainings[key];
-                const participantCount = t.participants ? Object.keys(t.participants).length : 0;
-                trainingContainer.innerHTML += `
-                    <div class="vacancy-card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <strong>${t.topic}</strong> - ${t.trainerName}<br>
-                            <small>${participantCount} iştirakçı | ${t.startDate || 'Tarix qeyd olunmayıb'}</small>
-                        </div>
-                        <button class="btn btn-accent" style="padding: 0.5rem 1rem; font-size: 0.9rem;" onclick="deleteTraining('${key}')">
-                            🗑️ Sil
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasTrainings) {
-                trainingContainer.innerHTML = '<p>Təlim yoxdur</p>';
-            }
-        }
-
-        // Delete functions for admin
-        window.deleteVacancy = function(id) {
-            if (confirm('Bu vakansiyanı silmək istədiyinizə əminsiniz?')) {
-                DB.delete('vacancies', id);
-                loadAdminData();
-                loadVacancies();
-                alert('Vakansiya silindi!');
-            }
-        };
-
-        window.deleteYouth = function(id) {
-            if (confirm('Bu gənci silmək istədiyinizə əminsiniz?')) {
-                // Also delete their skills
-                const skills = DB.get('skills') || {};
-                for (let skillKey in skills) {
-                    if (skills[skillKey].youthId === id) {
-                        DB.delete('skills', skillKey);
-                    }
-                }
-                DB.delete('youths', id);
-                loadAdminData();
-                alert('Gənc və onun bacarıqları silindi!');
-            }
-        };
-
-        window.deleteEmployer = function(id) {
-            if (confirm('Bu işəgötürəni silmək istədiyinizə əminsiniz?')) {
-                // Also delete their vacancies
-                const vacancies = DB.get('vacancies') || {};
-                const employers = DB.get('employers') || {};
-                const employerPhone = employers[id]?.phone;
-                
-                for (let vacKey in vacancies) {
-                    if (vacancies[vacKey].contactPhone === employerPhone) {
-                        DB.delete('vacancies', vacKey);
-                    }
-                }
-                DB.delete('employers', id);
-                loadAdminData();
-                loadVacancies();
-                alert('İşəgötürən və onun vakansiyaları silindi!');
-            }
-        };
-
-        window.deleteSkill = function(id) {
-            if (confirm('Bu bacarığı silmək istədiyinizə əminsiniz?')) {
-                DB.delete('skills', id);
-                loadAdminData();
-                alert('Bacarıq silindi!');
-            }
-        };
-
-        window.deleteTraining = function(id) {
-            if (confirm('Bu təlimi silmək istədiyinizə əminsiniz?')) {
-                DB.delete('trainings', id);
-                loadAdminData();
-                loadTrainings();
-                alert('Təlim silindi!');
-            }
-        };
-
-        // Training Functions
-        window.showTrainingForm = function(type) {
-            const viewBtn = document.querySelectorAll('#training .toggle-btn')[0];
-            const createBtn = document.querySelectorAll('#training .toggle-btn')[1];
-            
-            if (type === 'view') {
-                viewBtn.classList.add('active');
-                createBtn.classList.remove('active');
-                document.getElementById('viewTrainings').classList.remove('hidden');
-                document.getElementById('createTraining').classList.add('hidden');
-            } else {
-                createBtn.classList.add('active');
-                viewBtn.classList.remove('active');
-                document.getElementById('createTraining').classList.remove('hidden');
-                document.getElementById('viewTrainings').classList.add('hidden');
-            }
-        };
-
-        window.createTraining = function() {
-            const trainerName = document.getElementById('trainerName').value;
-            const topic = document.getElementById('trainingTopic').value;
-            const description = document.getElementById('trainingDescription').value;
-            const startDate = document.getElementById('trainingStartDate').value;
-            const duration = document.getElementById('trainingDuration').value;
-
-            if (!trainerName || !topic || !description) {
-                alert('Əsas məlumatları daxil edin');
-                return;
-            }
-
-            const trainingData = {
-                trainerName, topic, description, startDate, duration,
-                participants: {},
-                createdAt: new Date().toISOString()
-            };
-
-            DB.push('trainings', trainingData);
-            alert('Təlim yaradıldı!');
-            document.getElementById('trainerName').value = '';
-            document.getElementById('trainingTopic').value = '';
-            document.getElementById('trainingDescription').value = '';
-            document.getElementById('trainingDuration').value = '';
-            loadTrainings();
-        };
-
-        function loadTrainings() {
-            const trainings = DB.get('trainings') || {};
-            const container = document.getElementById('trainingList');
-            container.innerHTML = '';
-
-            let hasTrainings = false;
-            for (let key in trainings) {
-                hasTrainings = true;
-                const t = trainings[key];
-                const participantCount = t.participants ? Object.keys(t.participants).length : 0;
-                
-                container.innerHTML += `
-                    <div class="training-card">
-                        <div class="training-header">
-                            <div>
-                                <h3 style="color: var(--primary); margin-bottom: 0.5rem;">${t.topic}</h3>
-                                <div class="trainer-name">👨‍🏫 ${t.trainerName}</div>
-                            </div>
-                            <div class="participant-badge">${participantCount} iştirakçı</div>
-                        </div>
-                        <p style="color: var(--text-light); margin: 1rem 0;">${t.description}</p>
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem;">
-                            ${t.startDate ? `<span class="vacancy-tag">📅 ${t.startDate}</span>` : ''}
-                            ${t.duration ? `<span class="vacancy-tag">⏱️ ${t.duration} saat</span>` : ''}
-                        </div>
-                        <button class="btn btn-secondary" onclick="registerForTraining('${key}', '${t.topic}')">
-                            Qeydiyyat
-                        </button>
-                    </div>
-                `;
-            }
-
-            if (!hasTrainings) {
-                container.innerHTML = '<p class="text-light">Hələ təlim yoxdur</p>';
-            }
-        }
-
-        window.registerForTraining = function(trainingId, topic) {
-            const name = prompt(`"${topic}" təliminə qeydiyyat\n\nAdınızı və soyadınızı daxil edin:`);
-            
-            if (name && name.trim()) {
-                const trainings = DB.get('trainings') || {};
-                if (trainings[trainingId]) {
-                    if (!trainings[trainingId].participants) {
-                        trainings[trainingId].participants = {};
-                    }
-                    
-                    const participantId = Date.now().toString();
-                    trainings[trainingId].participants[participantId] = {
-                        name: name.trim(),
-                        registeredAt: new Date().toISOString()
-                    };
-                    
-                    DB.set('trainings', trainings);
-                    alert('Təlimə qeydiyyat uğurla tamamlandı!');
-                    loadTrainings();
-                }
-            }
-        };
-
-        // Helper function
-        function showMessage(elementId, message, type) {
-            const element = document.getElementById(elementId);
-            element.innerHTML = `<div class="message ${type}">${message}</div>`;
-            setTimeout(() => element.innerHTML = '', 5000);
-        }
-
-        // Initialize
-        loadVacancies();
-        loadTrainings();
-    </script>
+// Start
+currentQuestions = shuffle(ALL_QUESTIONS).slice(0, 50);
+renderQuestions();
+</script>
 </body>
 </html>
